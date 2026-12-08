@@ -13,7 +13,7 @@ const PERKS = [
 export function ForBusiness() {
   return (
     <Section id="quote" eyebrow="For business" title="Moving goods every day? Get a business account" intro="Tell us what you move and how often — we'll call you with rates within one working day." tone="surface">
-      <div className="grid gap-12 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
         <ul className="flex flex-col gap-4">
           {PERKS.map(({ Icon, text }) => (
             <li key={text} className="flex gap-3 text-body"><Icon aria-hidden="true" className="mt-1 shrink-0 text-primary" size={20} />{text}</li>

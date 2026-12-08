@@ -32,7 +32,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <ButtonLink href="#book" className="hidden md:inline-flex">Book a vehicle</ButtonLink>
-          <button type="button" className="grid min-h-target min-w-target place-items-center rounded-sm text-text lg:hidden" aria-expanded={open} aria-controls="mobile-menu"
+          <button type="button" className="grid grid-cols-1 min-h-target min-w-target place-items-center rounded-sm text-text lg:hidden" aria-expanded={open} aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((v) => !v)}>
             {open ? <X aria-hidden="true" size={24} /> : <Menu aria-hidden="true" size={24} />}
           </button>

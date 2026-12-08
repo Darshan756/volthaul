@@ -32,12 +32,12 @@ export function CityMap({ trip, className = "" }: { trip: Trip; className?: stri
   const pin = (ref: typeof pickup, letter: string, name: string, colour: string) => (
     <div ref={ref} className="pointer-events-none absolute left-0 top-0 flex flex-col items-center">
       <span className="mb-1 whitespace-nowrap rounded-full bg-surface px-2 py-px text-label font-semibold text-text shadow-card">{name}</span>
-      <span className={`grid h-8 w-8 place-items-center rounded-full border-2 border-white font-semibold text-white shadow-raised ${colour}`}>{letter}</span>
+      <span className={`grid grid-cols-1 h-8 w-8 place-items-center rounded-full border-2 border-white font-semibold text-white shadow-raised ${colour}`}>{letter}</span>
       <span className={`h-3 w-px ${colour}`} />
     </div>
   );
   return (
-    <div ref={box} aria-hidden="true" className={`relative overflow-hidden rounded-lg border border-line bg-page shadow-raised ${className}`}>
+    <div ref={box} aria-hidden="true" className={`relative w-full min-w-0 overflow-hidden rounded-lg border border-line bg-page shadow-raised ${className}`}>
       {webgl && e ? (
         <Suspense fallback={<CityFallback from={trip.from} to={trip.to} />}>
           <CityScene trip={{ ...trip, driveMin: e.driveMin }} still={still} active={active} labels={{ pickup, drop, eta }} />

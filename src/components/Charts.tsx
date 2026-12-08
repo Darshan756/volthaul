@@ -53,7 +53,7 @@ export function OnTimeByHourChart({ f }: { f: Filter }) {
       table={{ head: ["Hour", "On time %"], rows: d.map((x) => [x.hour, x.onTimePct]) }}>
       <ResponsiveContainer><LineChart data={d} margin={{ left: 0, right: 8, top: 8 }}>
         <CartesianGrid vertical={false} stroke={colors.line} />
-        <XAxis dataKey="hour" tick={AXIS} tickLine={false} axisLine={{ stroke: colors.line }} interval={1} />
+        <XAxis dataKey="hour" tick={AXIS} tickLine={false} axisLine={{ stroke: colors.line }} interval="preserveStartEnd" minTickGap={16} />
         <YAxis tick={AXIS} tickLine={false} axisLine={false} width={40} domain={[85, 100]} unit="%" />
         <Tooltip formatter={(v: number) => `${v}%`} />
         <ReferenceLine y={95} stroke={colors.accent.DEFAULT} strokeDasharray="6 4" label={{ value: "Target 95%", position: "insideTopRight", ...AXIS }} />
@@ -64,17 +64,18 @@ export function OnTimeByHourChart({ f }: { f: Filter }) {
 }
 
 export function CancelReasonsChart({ f }: { f: Filter }) {
-  const d = cancelReasons(f);
+  const d = cancelReasons(f), top = Math.max(...d.map((x) => x.pct));
   return (
     <ChartCard title="Why bookings get cancelled" summary={`"${d[0].reason}" is the top reason (${d[0].pct}%) — so faster matching cuts cancellations most.`}
-      table={{ head: ["Reason", "Share %", "Orders"], rows: d.map((x) => [x.reason, x.pct, inr(x.count)]) }}>
-      <ResponsiveContainer><BarChart data={d} layout="vertical" margin={{ left: 8, right: 16 }}>
-        <CartesianGrid horizontal={false} stroke={colors.line} />
-        <XAxis type="number" tick={AXIS} tickLine={false} axisLine={false} unit="%" domain={[0, "dataMax"]} />
-        <YAxis type="category" dataKey="reason" tick={AXIS} tickLine={false} axisLine={false} width={170} />
-        <Tooltip formatter={(v: number) => `${v}%`} />
-        <Bar dataKey="pct" name="Share" fill={colors.chart[1]} radius={[0, 4, 4, 0]} />
-      </BarChart></ResponsiveContainer>
+      table={{ head: ["Reason", "Share %", "Bookings"], rows: d.map((x) => [x.reason, x.pct, inr(x.count)]) }}>
+      <ul className="flex h-full flex-col justify-center gap-3">
+        {d.map((x) => (
+          <li key={x.reason} className="flex flex-col gap-1">
+            <span className="flex justify-between gap-2 text-label"><span>{x.reason}</span><span className="font-mono tabular">{x.pct}%</span></span>
+            <span className="h-3 w-full rounded-full bg-page"><span className="block h-3 rounded-full bg-accent" style={{ width: `${(x.pct / top) * 100}%` }} /></span>
+          </li>
+        ))}
+      </ul>
     </ChartCard>
   );
 }

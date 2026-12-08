@@ -14,8 +14,8 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="bg-page">
       {/* phones: headline → map → fare card; computers: headline and fare card on the left, the map beside them */}
-      <Container className="grid gap-8 py-12 lg:grid-cols-2 lg:gap-x-12 lg:py-16">
-        <div className="lg:col-start-1 lg:row-start-1">
+      <Container className="grid grid-cols-1 gap-8 py-12 lg:grid-cols-2 lg:gap-x-12 lg:py-16">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <p className="text-label font-semibold uppercase tracking-wider text-accent-text">On-demand goods transport · Bengaluru · Mumbai · Delhi NCR</p>
             <h1 id="hero-title" className="mt-4 text-display">{BRAND.headline[0]} <span className="block text-primary">{BRAND.headline[1]}</span></h1>
             <p className="mt-6 max-w-prose text-lead text-text-muted">
@@ -29,10 +29,10 @@ export function Hero() {
               })}
             </ul>
           </div>
-        <div className="lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+        <div className="min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
           <CityMap trip={trip} className="h-visual-sm md:h-visual-md" />
         </div>
-        <div className="lg:col-start-1 lg:row-start-2">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
           <BookingCard trip={trip} onTrip={setTrip} />
         </div>
       </Container>

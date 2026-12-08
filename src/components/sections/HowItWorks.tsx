@@ -35,7 +35,7 @@ function Screen({ step }: { step: number }) {
     <div className="flex flex-col items-center gap-3 py-6 text-center"><Radar aria-hidden="true" size={40} className="text-primary" />
       <p className="text-h3">Finding a driver near Peenya…</p><p className="text-label text-text-muted">Three-wheeler · fixed fare <span className="font-mono">₹524</span></p></div>,
     <div className="flex flex-col gap-3"><p className="text-label font-semibold text-onTrack">Driver assigned in 34 s</p>
-      <div className="flex items-center gap-3 rounded-sm border border-line p-3"><span className="grid h-11 w-11 place-items-center rounded-full bg-primary-soft font-semibold text-primary">RK</span>
+      <div className="flex items-center gap-3 rounded-sm border border-line p-3"><span className="grid grid-cols-1 h-11 w-11 place-items-center rounded-full bg-primary-soft font-semibold text-primary">RK</span>
         <div><p className="font-semibold">Ravi K. <span className="inline-flex items-center gap-1 text-label text-text-muted"><Star aria-hidden="true" size={14} />4.8</span></p>
           <p className="font-mono text-label text-text-muted">KA 01 EV 2041</p></div></div>
       <p className={row}><span className="text-text-muted">Arriving in</span><span className="font-mono font-semibold">6 min</span></p></div>,
@@ -55,13 +55,13 @@ export function HowItWorks() {
   const [step, setStep] = useState(1);
   return (
     <Section id="flow" eyebrow="How it works" title="From booking to drop, in five steps" intro="Pick a step to see what the customer sees in the app — and the number we watch at that moment.">
-      <div className="grid items-start gap-12 lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
         <ol className="flex flex-col gap-2">
           {STEPS.map(({ Icon, title, body, measure }, i) => (
             <li key={title}>
               <button type="button" aria-pressed={i === step} onClick={() => setStep(i)}
                 className={`flex w-full gap-4 rounded-md border p-4 text-left transition-colors ${i === step ? "border-primary bg-surface shadow-card" : "border-transparent hover:bg-surface"}`}>
-                <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${i === step ? "bg-primary text-white" : "bg-primary-soft text-primary"}`}><Icon aria-hidden="true" size={20} /></span>
+                <span className={`grid grid-cols-1 h-11 w-11 shrink-0 place-items-center rounded-full ${i === step ? "bg-primary text-white" : "bg-primary-soft text-primary"}`}><Icon aria-hidden="true" size={20} /></span>
                 <span className="flex flex-col gap-1">
                   <span className="font-mono text-label text-accent-text">Step {i + 1}</span>
                   <span className="text-h3">{title}</span>

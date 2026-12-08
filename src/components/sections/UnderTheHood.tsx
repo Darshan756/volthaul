@@ -15,7 +15,7 @@ const TECH = [
 export function UnderTheHood() {
   return (
     <Section id="technology" eyebrow="Technology" title="What happens after you tap Book" intro="Six pieces of our platform, and what each one does for you.">
-      <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
         {TECH.map(({ Icon, title, body, how }) => (
           <li key={title} className="flex flex-col gap-3 rounded-md border border-line bg-surface p-6">
             <Icon aria-hidden="true" className="text-primary" size={24} />

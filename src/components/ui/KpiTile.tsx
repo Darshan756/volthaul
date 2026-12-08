@@ -17,7 +17,7 @@ export function KpiTile({ label, value, unit, change, changeUnit = "%", upIsGood
       <div className="flex items-start justify-between gap-2">
         <h3 className="text-label font-semibold text-text-muted">{label}</h3>
         <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}
-          className="-m-3 grid min-h-target min-w-target place-items-center rounded-full text-text-muted hover:text-primary"
+          className="-m-3 grid grid-cols-1 min-h-target min-w-target place-items-center rounded-full text-text-muted hover:text-primary"
           aria-label={`How ${label.toLowerCase()} is worked out`}><Info aria-hidden="true" size={20} strokeWidth={2} /></button>
       </div>
       <p className="font-mono text-kpi tabular">{value}{unit && <span className="ml-1 font-sans text-h3 text-text-muted">{unit}</span>}</p>

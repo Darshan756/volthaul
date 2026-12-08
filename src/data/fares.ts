@@ -11,10 +11,10 @@ export const PLACES = [
   { name: "Whitefield", lat: 12.9698, lng: 77.75 }, { name: "Electronic City", lat: 12.8452, lng: 77.6602 },
 ] as const;
 
-export const VEHICLE_INFO: Record<Vehicle, { name: string; carries: string; size: string; base: number; perKm: number; kmh: number; arrive: number; bestFor: string }> = {
-  "2W EV": { name: "Two-wheeler", carries: "Up to 20 kg", size: "40 × 40 × 40 cm box", base: 49, perKm: 10, kmh: 22, arrive: 6, bestFor: "Documents, food, small parcels" },
-  "3W EV": { name: "Three-wheeler", carries: "Up to 500 kg", size: "5.5 × 4.5 × 5 ft", base: 199, perKm: 22, kmh: 18, arrive: 9, bestFor: "Shop stock, appliances, a few cartons" },
-  "Mini truck": { name: "Mini truck", carries: "Up to 750 kg", size: "7 × 4.5 × 5 ft", base: 349, perKm: 30, kmh: 16, arrive: 12, bestFor: "Furniture, a room's shifting, wholesale" },
+export const VEHICLE_INFO: Record<Vehicle, { name: string; short: string; carries: string; size: string; base: number; perKm: number; kmh: number; arrive: number; bestFor: string }> = {
+  "2W EV": { name: "Two-wheeler", short: "2-wheeler", carries: "Up to 20 kg", size: "40 × 40 × 40 cm box", base: 49, perKm: 10, kmh: 22, arrive: 6, bestFor: "Documents, food, small parcels" },
+  "3W EV": { name: "Three-wheeler", short: "3-wheeler", carries: "Up to 500 kg", size: "5.5 × 4.5 × 5 ft", base: 199, perKm: 22, kmh: 18, arrive: 9, bestFor: "Shop stock, appliances, a few cartons" },
+  "Mini truck": { name: "Mini truck", short: "Mini truck", carries: "Up to 750 kg", size: "7 × 4.5 × 5 ft", base: 349, perKm: 30, kmh: 16, arrive: 12, bestFor: "Furniture, a room's shifting, wholesale" },
 };
 
 function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {

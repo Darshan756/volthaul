@@ -11,12 +11,12 @@ export default function Dashboard() {
       <div className="flex flex-col gap-6">
         <FilterBar value={f} onChange={setF} />
         <ShownNote text={shown} />
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">{asked.map((k) => <Tile key={k.key} k={k} />)}</div>
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">{asked.map((k) => <Tile key={k.key} k={k} />)}</div>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <DeliveriesChart f={f} /><OnTimeByHourChart f={f} /><CancelReasonsChart f={f} /><UtilisationHeatmap />
         </div>
         <h3 className="mt-6 text-h3">Behind the headline numbers</h3>
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">{more.map((k) => <Tile key={k.key} k={k} />)}</div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">{more.map((k) => <Tile key={k.key} k={k} />)}</div>
       </div>
     </Section>
   );

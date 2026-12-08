@@ -52,7 +52,7 @@ describe("Hero and booking", () => {
     render(<BookingCard />);
     const three = estimate("Peenya", "Koramangala", "3W EV")!;
     expect(screen.getByText(`₹${three.fare}`)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("radio", { name: /Two-wheeler/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /2-wheeler/ }));
     const two = estimate("Peenya", "Koramangala", "2W EV")!;
     expect(two.fare).toBeLessThan(three.fare);
     expect(screen.getByText(`₹${two.fare}`)).toBeInTheDocument();

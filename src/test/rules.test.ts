@@ -57,6 +57,14 @@ describe("design-system rules", () => {
     for (const k of ["display", "h1", "h2", "h3", "lead", "kpi"] as const) expect(fontSize[k][0]).toMatch(/^clamp\(\d/);   // fluid, bounded in rem
     expect(sizes.maxWidth.prose).toBe("66ch");
   });
+  it("every grid can shrink to the screen: a grid always names its columns (grid-cols-1 = minmax(0, 1fr)) — rule 11", () => {
+    // a grid without columns sizes them to their content, and a 3D canvas or chart inside then widens the whole page on phones
+    const offenders = code.flatMap((f) => [...readFileSync(f, "utf8").matchAll(/className=(?:"([^"]*)"|\{`([^`]*)`\})/g)]
+      .map((m) => (m[1] ?? m[2]).split(/\s+/))
+      .filter((c) => c.includes("grid") && !c.some((x) => x.startsWith("grid-cols-")))
+      .map((c) => `${f}: ${c.join(" ")}`));
+    expect(offenders).toEqual([]);
+  });
   it("screen sizes are Material 3's window classes (rule 11) and targets 44 / 48 (rule 13)", () => {
     expect(screens).toEqual({ md: "600px", lg: "840px", xl: "1200px" });
     expect(sizes.minHeight.target).toBe("44px");

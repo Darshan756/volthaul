@@ -28,17 +28,17 @@ export function BookingCard({ trip, onTrip }: { trip?: Trip; onTrip?: (t: Trip) 
       <h2 id={`${id}-t`} className="text-h3">Get a fixed price</h2>
       <div className="grid grid-cols-1 items-end gap-3">
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2"><span aria-hidden="true" className="grid h-6 w-6 place-items-center rounded-full bg-primary text-label font-semibold text-white">A</span><label htmlFor={`${id}-from`} className="text-label font-semibold">Pickup</label></div>
+          <div className="flex items-center gap-2"><span aria-hidden="true" className="grid grid-cols-1 h-6 w-6 place-items-center rounded-full bg-primary text-label font-semibold text-white">A</span><label htmlFor={`${id}-from`} className="text-label font-semibold">Pickup</label></div>
           <select id={`${id}-from`} className={select} value={from} onChange={(x) => { setFrom(x.target.value); setBooked(false); }}>
             {PLACES.map((p) => <option key={p.name}>{p.name}</option>)}
           </select>
         </div>
         <button type="button" onClick={() => { update({ from: to, to: from }); setBooked(false); }} aria-label="Swap pickup and drop"
-          className="mx-auto -my-2 grid min-h-target min-w-target place-items-center rounded-full border border-control bg-surface text-text-muted hover:text-primary">
+          className="mx-auto -my-2 grid grid-cols-1 min-h-target min-w-target place-items-center rounded-full border border-control bg-surface text-text-muted hover:text-primary">
           <ArrowUpDown aria-hidden="true" size={20} />
         </button>
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2"><span aria-hidden="true" className="grid h-6 w-6 place-items-center rounded-full bg-accent-text text-label font-semibold text-white">B</span><label htmlFor={`${id}-to`} className="text-label font-semibold">Drop</label></div>
+          <div className="flex items-center gap-2"><span aria-hidden="true" className="grid grid-cols-1 h-6 w-6 place-items-center rounded-full bg-accent-text text-label font-semibold text-white">B</span><label htmlFor={`${id}-to`} className="text-label font-semibold">Drop</label></div>
           <select id={`${id}-to`} className={select} value={to} onChange={(x) => { setTo(x.target.value); setBooked(false); }}
             aria-invalid={from === to} aria-describedby={from === to ? `${id}-same` : undefined}>
             {PLACES.map((p) => <option key={p.name}>{p.name}</option>)}
@@ -52,10 +52,10 @@ export function BookingCard({ trip, onTrip }: { trip?: Trip; onTrip?: (t: Trip) 
           {VEHICLES.map((v) => {
             const Icon = VEHICLE_ICON[v], on = v === vehicle;
             return (
-              <label key={v} className={`flex min-h-target cursor-pointer flex-col items-center gap-1 rounded-sm border p-2 text-center focus-within:border-primary ${on ? "border-2 border-primary bg-primary-soft text-primary" : "border-control text-text hover:border-primary"}`}>
+              <label key={v} className={`flex min-h-target min-w-0 cursor-pointer flex-col items-center gap-1 rounded-sm border p-2 text-center focus-within:border-primary ${on ? "border-2 border-primary bg-primary-soft text-primary" : "border-control text-text hover:border-primary"}`}>
                 <input type="radio" name={`${id}-v`} value={v} checked={on} onChange={() => { setVehicle(v); setBooked(false); }} className="sr-only" />
                 <Icon aria-hidden="true" size={24} />
-                <span className="text-label font-semibold">{VEHICLE_INFO[v].name}</span>
+                <span className="text-label font-semibold">{VEHICLE_INFO[v].short}</span>
                 <span className="text-label text-text-muted">{VEHICLE_INFO[v].carries}</span>
               </label>
             );

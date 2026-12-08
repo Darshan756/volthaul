@@ -59,7 +59,7 @@ export function QuoteForm() {
           <ul className="mt-2 list-disc pl-6">{(Object.keys(errors) as (keyof Fields)[]).map((k) => <li key={k}><a href={`#q-${k}`} className="text-label font-semibold text-offTrack underline">{errors[k]}</a></li>)}</ul>
         </div>
       )}
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {field("name", "Your name", <input id="q-name" className={box("name")} autoComplete="name" value={v.name} onChange={set("name")} aria-invalid={!!errors.name} aria-describedby={described("name")} />)}
         {field("company", "Company", <input id="q-company" className={box("company")} autoComplete="organization" value={v.company} onChange={set("company")} aria-invalid={!!errors.company} aria-describedby={described("company")} />)}
         {field("phone", "Mobile number", <input id="q-phone" className={box("phone")} type="tel" inputMode="tel" autoComplete="tel" value={v.phone} onChange={set("phone")} aria-invalid={!!errors.phone} aria-describedby={described("phone", true)} />, "We'll call you on this number")}

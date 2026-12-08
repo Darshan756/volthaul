@@ -14,10 +14,10 @@ export function Promises() {
     <section aria-labelledby="why-title" className="bg-page py-16 lg:py-24">
       <Container>
         <h2 id="why-title" className="max-w-prose text-h2">Why businesses and families choose {BRAND.short}</h2>
-        <ul className="mt-8 grid gap-6 md:grid-cols-3 lg:mt-12">
+        <ul className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:mt-12">
           {PROMISES.map(({ Icon, title, body, link }) => (
             <li key={title} className="flex flex-col gap-3 rounded-md border border-line bg-surface p-6 shadow-card">
-              <span className="grid h-12 w-12 place-items-center rounded-sm bg-accent-soft text-accent-text"><Icon aria-hidden="true" size={24} /></span>
+              <span className="grid grid-cols-1 h-12 w-12 place-items-center rounded-sm bg-accent-soft text-accent-text"><Icon aria-hidden="true" size={24} /></span>
               <h3 className="text-h3">{title}</h3>
               <p className="text-body text-text-muted">{body}</p>
               <a href={link[1]} className="mt-auto inline-flex min-h-target items-center self-start rounded-sm font-semibold text-primary underline-offset-4 hover:underline">{link[0]} →</a>

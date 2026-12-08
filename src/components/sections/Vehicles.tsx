@@ -10,13 +10,13 @@ import { Section } from "../ui/Layout";
 export function Vehicles() {
   return (
     <Section id="services" eyebrow="Vehicles" title="The right vehicle for what you're moving" intro="Prices include the first 2 km. Every two- and three-wheeler is electric." tone="surface">
-      <ul className="grid gap-6 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {VEHICLES.map((v) => {
           const i = VEHICLE_INFO[v], Icon = VEHICLE_ICON[v];
           return (
             <li key={v} className="flex flex-col gap-4 rounded-md border border-line bg-surface p-6 shadow-card">
               <div className="flex items-center justify-between gap-2">
-                <span className="grid h-12 w-12 place-items-center rounded-sm bg-primary-soft text-primary"><Icon aria-hidden="true" size={24} /></span>
+                <span className="grid grid-cols-1 h-12 w-12 place-items-center rounded-sm bg-primary-soft text-primary"><Icon aria-hidden="true" size={24} /></span>
                 <p className="text-right text-label text-text-muted">from <span className="font-mono text-h3 text-text tabular">₹{i.base}</span></p>
               </div>
               <h3 className="text-h3">{i.name}</h3>
@@ -32,7 +32,7 @@ export function Vehicles() {
           );
         })}
       </ul>
-      <ul className="mt-6 grid gap-6 md:grid-cols-2">
+      <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
         {[
           { Icon: Sofa, title: "Packers & movers", body: "Helpers to pack, load and unload — a room or a whole home — with the price fixed before the day." },
           { Icon: Building2, title: "Business accounts", body: "Many users under one account, a monthly GST invoice, scheduled pickups and lower morning rates." },
