@@ -5,12 +5,13 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`mx-auto w-full max-w-content px-4 md:px-6 lg:px-8 ${className}`}>{children}</div>;
 }
 
-// A section (rules 4, 10, 13): its own anchor and h2; heading block then content; 64 px apart on phones, 96 from expanded.
+// A section (rules 4, 10, 13): its own anchor and h2; heading block then content. Sections sit 64 px apart on phones
+// (32 above + 32 below) and 96 apart from expanded (48 + 48) — the space between two sections, not each side.
 export function Section({ id, eyebrow, title, intro, children, tone = "page" }: {
   id: string; eyebrow?: string; title: string; intro?: string; children: ReactNode; tone?: "page" | "surface";
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`py-16 lg:py-24 ${tone === "surface" ? "bg-surface" : "bg-page"}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`py-8 lg:py-12 ${tone === "surface" ? "bg-surface" : "bg-page"}`}>
       <Container>
         <div className="max-w-prose">
           {eyebrow && <p className="text-label font-semibold uppercase tracking-wider text-accent-text">{eyebrow}</p>}

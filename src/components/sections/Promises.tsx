@@ -11,7 +11,7 @@ const PROMISES = [
 
 export function Promises() {
   return (
-    <section aria-labelledby="why-title" className="bg-page py-16 lg:py-24">
+    <section aria-labelledby="why-title" className="bg-page py-8 lg:py-12">
       <Container>
         <h2 id="why-title" className="max-w-prose text-h2">Why businesses and families choose {BRAND.short}</h2>
         <ul className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:mt-12">
