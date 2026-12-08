@@ -28,7 +28,7 @@ export function BookingCard({ trip, onTrip }: { trip?: Trip; onTrip?: (t: Trip) 
       <h2 id={`${id}-t`} className="text-h3">Get a fixed price</h2>
       <div className="grid grid-cols-1 items-end gap-3">
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${id}-from`} className="text-label font-semibold">Pickup</label>
+          <div className="flex items-center gap-2"><span aria-hidden="true" className="grid h-6 w-6 place-items-center rounded-full bg-primary text-label font-semibold text-white">A</span><label htmlFor={`${id}-from`} className="text-label font-semibold">Pickup</label></div>
           <select id={`${id}-from`} className={select} value={from} onChange={(x) => { setFrom(x.target.value); setBooked(false); }}>
             {PLACES.map((p) => <option key={p.name}>{p.name}</option>)}
           </select>
@@ -38,7 +38,7 @@ export function BookingCard({ trip, onTrip }: { trip?: Trip; onTrip?: (t: Trip) 
           <ArrowUpDown aria-hidden="true" size={20} />
         </button>
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${id}-to`} className="text-label font-semibold">Drop</label>
+          <div className="flex items-center gap-2"><span aria-hidden="true" className="grid h-6 w-6 place-items-center rounded-full bg-accent-text text-label font-semibold text-white">B</span><label htmlFor={`${id}-to`} className="text-label font-semibold">Drop</label></div>
           <select id={`${id}-to`} className={select} value={to} onChange={(x) => { setTo(x.target.value); setBooked(false); }}
             aria-invalid={from === to} aria-describedby={from === to ? `${id}-same` : undefined}>
             {PLACES.map((p) => <option key={p.name}>{p.name}</option>)}

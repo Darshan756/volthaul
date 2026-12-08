@@ -41,8 +41,8 @@ export function CityMap({ trip, className = "" }: { trip: Trip; className?: stri
       {webgl && e ? (
         <Suspense fallback={<CityFallback from={trip.from} to={trip.to} />}>
           <CityScene trip={{ ...trip, driveMin: e.driveMin }} still={still} active={active} labels={{ pickup, drop, eta }} />
-          {pin(pickup, "A", `Pickup · ${trip.from}`, "bg-primary")}
-          {pin(drop, "B", `Drop · ${trip.to}`, "bg-accent-text")}
+          {pin(pickup, "A", "Pickup", "bg-primary")}
+          {pin(drop, "B", "Drop", "bg-accent-text")}
           <div ref={eta} className="pointer-events-none absolute left-0 top-0 whitespace-nowrap rounded-full bg-text px-2 py-px font-mono text-label text-white shadow-card" />
         </Suspense>
       ) : <CityFallback from={trip.from} to={trip.to} />}
