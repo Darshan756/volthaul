@@ -34,7 +34,8 @@ export default {
     spacing: { 0: "0", px: "1px", 1: "4px", 2: "8px", 3: "12px", 4: "16px", 6: "24px", 8: "32px", 11: "44px", 12: "48px", 16: "64px", 24: "96px" },
     borderRadius: { none: "0", sm: "8px", md: "12px", lg: "16px", full: "9999px" },
     extend: {
-      minHeight: { target: "44px" }, minWidth: { target: "44px" },
+      minHeight: { target: "44px", bar: "64px" }, minWidth: { target: "44px" },
+      height: { "visual-sm": "20rem", "visual-md": "24rem", "visual-lg": "34rem" },   // the hero's 3D city: phone / tablet / computer
       maxWidth: { content: "1200px", prose: "640px" },
       boxShadow: { card: "0 1px 2px rgba(11,27,43,.06), 0 4px 16px rgba(11,27,43,.06)" },
     },
