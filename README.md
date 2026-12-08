@@ -4,7 +4,7 @@ A one-page website for a made-up, **on-demand intra-city goods transport** servi
 three-wheeler or mini truck to move goods across town, and a nearby driver-partner picks up and drops. The page introduces
 the service and shows its **delivery KPIs**, with filters, targets and charts.
 
-**Live site:** _link added after deploy_ · **Built for:** a take-home assignment (logistics homepage + KPI section)
+**Live site:** https://volthaul.darshanmalli93.workers.dev · **Code:** https://github.com/Darshan756/volthaul · **Built for:** a take-home assignment (logistics homepage + KPI section)
 
 > VoltHaul is fictional. Every figure, price, driver and booking on the site is sample data generated in the browser, and
 > nothing typed into the forms is sent anywhere.
