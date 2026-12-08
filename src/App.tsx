@@ -1,22 +1,25 @@
 import { Header } from "./components/Header";
-import { Hero } from "./components/hero/Hero";
 import { Footer } from "./components/Footer";
-import { Section } from "./components/ui/Layout";
+import { MockupFrame } from "./mockups/MockupFrame";
+import { MockupA } from "./mockups/MockupA";
+import { MockupB } from "./mockups/MockupB";
+import { MockupC } from "./mockups/MockupC";
+
+// For comparing: ?mockup=a | b | c shows one of the three homepage mockups (all built from the approved rules).
+const MOCKUPS = {
+  a: { name: "Mockup A · Map-first", idea: "The service leads, the 3D map proves it; KPIs as big tiles then charts.", Page: MockupA },
+  b: { name: "Mockup B · Numbers-first", idea: "Live KPIs right under the headline; a dashboard with a side filter panel.", Page: MockupB },
+  c: { name: "Mockup C · Journey", idea: "Follow one parcel through five stages, each with its KPI; KPIs in tabs.", Page: MockupC },
+} as const;
 
 export default function App() {
+  const key = (new URLSearchParams(window.location.search).get("mockup") ?? "a").toLowerCase() as keyof typeof MOCKUPS;
+  const { name, idea, Page } = MOCKUPS[key] ?? MOCKUPS.a;
   return (
-    <>
+    <MockupFrame name={name} idea={idea}>
       <Header />
-      <main id="main">
-        <Hero />
-        {/* the next steps fill these in */}
-        <Section id="services" eyebrow="Services" title="Services" intro="Coming next." tone="surface"><div /></Section>
-        <Section id="flow" eyebrow="How it works" title="How a delivery flows" intro="Coming next."><div /></Section>
-        <Section id="numbers" eyebrow="Our numbers" title="Logistics KPIs" intro="Coming next." tone="surface"><div /></Section>
-        <Section id="technology" eyebrow="Technology" title="Technology" intro="Coming next."><div /></Section>
-        <Section id="quote" eyebrow="Get a quote" title="Get a quote" intro="Coming next." tone="surface"><div /></Section>
-      </main>
+      <main id="main"><Page /></main>
       <Footer />
-    </>
+    </MockupFrame>
   );
 }
