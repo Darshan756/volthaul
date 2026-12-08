@@ -3,5 +3,6 @@
 export const BRAND = {
   name: "SwiftLane Logistics",
   short: "SwiftLane",
-  tagline: "Move anything across the city — electric, at a fixed price.",
+  headline: ["Move anything across town.", "Pay the price you see."],   // the hero's h1: the job, then the promise
+  tagline: "Fixed-price goods transport across the city, on an electric-first fleet.",
 } as const;

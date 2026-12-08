@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { IndianRupee, Leaf, Zap } from "lucide-react";
 import { BRAND } from "../../brand";
 import { headline } from "../../data/kpis";
 import { BookingCard, START_TRIP, type Trip } from "../BookingCard";
@@ -16,11 +17,17 @@ export function Hero() {
         <div className="flex flex-col gap-8">
           <div>
             <p className="text-label font-semibold uppercase tracking-wider text-accent-text">On-demand goods transport · Bengaluru · Mumbai · Delhi NCR</p>
-            <h1 id="hero-title" className="mt-4 text-display">{BRAND.tagline}</h1>
+            <h1 id="hero-title" className="mt-4 text-display">{BRAND.headline[0]} <span className="block text-primary">{BRAND.headline[1]}</span></h1>
             <p className="mt-6 max-w-prose text-lead text-text-muted">
-              Book a two-wheeler, three-wheeler or mini truck in a minute. Shops, small businesses and families use {BRAND.short} to
-              move stock, furniture and parcels across town — with live tracking and an OTP at every pickup and drop.
+              Two-wheelers to mini trucks, booked in a minute. A driver arrives in minutes, you track every metre, and an OTP keeps
+              your goods safe at pickup and drop — on a fleet that's mostly electric.
             </p>
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Why book with us">
+              {[[Zap, "Driver in under a minute"], [IndianRupee, "No surge, ever"], [Leaf, `${stats[3].value} km on electric`]].map(([Icon, word]) => {
+                const I = Icon as typeof Zap;
+                return <li key={word as string} className="inline-flex min-h-target items-center gap-2 rounded-full border border-line bg-surface px-4 text-label font-semibold text-text shadow-card"><I aria-hidden="true" size={16} className="text-primary" />{word as string}</li>;
+              })}
+            </ul>
           </div>
           <BookingCard trip={trip} onTrip={setTrip} />
         </div>
