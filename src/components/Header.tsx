@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BRAND } from "../brand";
 import { ButtonLink } from "./ui/Button";
 import { Container } from "./ui/Layout";
+import { colors } from "../theme/tokens";
 
 const LINKS = [["Services", "#services"], ["How it works", "#flow"], ["Our numbers", "#numbers"], ["Technology", "#technology"]] as const;
 
@@ -13,7 +14,7 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:rounded-sm focus:bg-white focus:px-3 focus:py-2 focus:text-ink">Skip to content</a>
       <Container className="flex min-h-bar items-center justify-between gap-4 py-2">
         <a href="#top" className="flex min-h-target items-center gap-2 text-h3 font-bold" aria-label={`${BRAND.name} — home`}>
-          <svg aria-hidden="true" viewBox="0 0 32 32" className="h-8 w-8"><rect width="32" height="32" rx="8" fill="#1D4ED8" /><path d="M7 20h12l6-8" stroke="#F97316" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /><circle cx="25" cy="12" r="2.5" fill="#fff" /></svg>
+          <svg aria-hidden="true" viewBox="0 0 32 32" className="h-8 w-8"><rect width="32" height="32" rx="8" fill={colors.primary.DEFAULT} /><path d="M7 20h12l6-8" stroke={colors.accent.DEFAULT} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /><circle cx="25" cy="12" r="2.5" fill={colors.white} /></svg>
           <span>{BRAND.short}</span>
         </a>
         <nav aria-label="Main" className="hidden lg:block">

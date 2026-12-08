@@ -2,11 +2,13 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { BUILDINGS, DROPS, HUB, ROUTES, SPAN, STREET, pointAt, routeLength } from "./cityLayout";
+import { colors } from "../../theme/tokens";
 
 // The hero's 3D city (three.js through React Three Fiber). Loaded lazily after the page text, hidden from screen readers
 // (the words carry the message), still when the visitor asks for reduced motion, paused when scrolled out of view.
 // Colours are the design tokens: ink navy ground and buildings, primary blue hub, accent orange routes and vehicles.
-const C = { ground: "#0B1B2B", street: "#22384D", building: "#16314A", buildingTop: "#1E4466", hub: "#1D4ED8", accent: "#F97316", white: "#FFFFFF" };
+const C = { ground: colors.ink.DEFAULT, street: colors.ink.line, building: colors.city.building, buildingTop: colors.city.buildingTall,
+  hub: colors.primary.DEFAULT, accent: colors.accent.DEFAULT, white: colors.white, sky: colors.city.sky };
 const VEHICLES_PER_ROUTE = 2;
 
 function Ground() {
@@ -153,7 +155,7 @@ export default function CityScene({ still, active }: { still: boolean; active: b
       onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
       <color attach="background" args={[C.ground]} />
       <fog attach="fog" args={[C.ground, 26, 46]} />
-      <hemisphereLight args={["#9DB7D5", C.ground, 0.55]} />
+      <hemisphereLight args={[C.sky, C.ground, 0.55]} />
       <directionalLight position={[8, 14, 6]} intensity={1.1} castShadow shadow-mapSize={[1024, 1024]} />
       <Ground />
       <Buildings />
