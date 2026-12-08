@@ -13,7 +13,7 @@ describe("Header", () => {
     render(<Header />);
     expect(screen.getByText("Skip to content")).toHaveAttribute("href", "#main");
     for (const l of ["Vehicles", "How it works", "Our numbers", "Technology", "For business"]) expect(screen.getAllByText(l).length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Book a vehicle")[0]).toHaveAttribute("href", "#book");
+    expect(screen.getByRole("link", { name: "Book a vehicle" })).toHaveAttribute("href", "#book");
   });
   it("the phone menu opens and closes, and says so to screen readers", () => {
     render(<Header />);
