@@ -5,7 +5,7 @@ import { ButtonLink } from "./ui/Button";
 import { Container } from "./ui/Layout";
 import { Logo } from "./Logo";
 
-export const NAV = [["Services", "services"], ["How it works", "flow"], ["Our numbers", "numbers"], ["Technology", "technology"]] as const;
+export const NAV = [["Vehicles", "services"], ["How it works", "flow"], ["Our numbers", "numbers"], ["Technology", "technology"], ["For business", "quote"]] as const;
 
 // The sticky header (rules 4, 10, 11, 13): light, with a skip link first; the menu folds into a button below expanded (840);
 // the link for the section on screen is marked (aria-current) so visitors know where they are.
@@ -31,7 +31,7 @@ export function Header() {
           <ul className="flex items-center gap-1">{NAV.map(([l, id]) => <li key={id}>{link(l, id)}</li>)}</ul>
         </nav>
         <div className="flex items-center gap-2">
-          <ButtonLink href="#quote" className="hidden md:inline-flex">Get a quote</ButtonLink>
+          <ButtonLink href="#book" className="hidden md:inline-flex">Book a vehicle</ButtonLink>
           <button type="button" className="grid min-h-target min-w-target place-items-center rounded-sm text-text lg:hidden" aria-expanded={open} aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((v) => !v)}>
             {open ? <X aria-hidden="true" size={24} /> : <Menu aria-hidden="true" size={24} />}
@@ -42,7 +42,7 @@ export function Header() {
         <nav id="mobile-menu" aria-label="Main" className="border-t border-line bg-surface lg:hidden">
           <Container className="flex flex-col py-2">
             {NAV.map(([l, id]) => <span key={id}>{link(l, id, true)}</span>)}
-            <ButtonLink href="#quote" onClick={() => setOpen(false)} className="my-2 md:hidden">Get a quote</ButtonLink>
+            <ButtonLink href="#book" onClick={() => setOpen(false)} className="my-2 md:hidden">Book a vehicle</ButtonLink>
           </Container>
         </nav>
       )}

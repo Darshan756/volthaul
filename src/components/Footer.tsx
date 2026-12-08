@@ -13,13 +13,13 @@ export function Footer() {
         </div>
         <nav aria-label="Footer">
           <ul className="grid gap-1">
-            {[...NAV, ["Get a quote", "quote"] as const].map(([l, id]) => (
+            {NAV.map(([l, id]) => (
               <li key={id}><a href={`#${id}`} className="inline-flex min-h-target items-center rounded-sm text-label text-text-muted hover:text-text">{l}</a></li>
             ))}
           </ul>
         </nav>
         <p className="text-label text-text-muted">
-          A demo website built for a take-home assignment. {BRAND.name} is a made-up company; every figure on this page is sample data.
+          A demo website built for a take-home assignment. {BRAND.name} is a made-up company: every figure, price, driver and booking on this page is sample data, and nothing you enter is sent anywhere.
         </p>
       </Container>
     </footer>

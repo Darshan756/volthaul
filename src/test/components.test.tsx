@@ -2,40 +2,69 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { Header } from "../components/Header";
 import { Hero } from "../components/hero/Hero";
+import { BookingCard } from "../components/BookingCard";
+import { HowItWorks } from "../components/sections/HowItWorks";
 import { KpiTile } from "../components/ui/KpiTile";
 import { StatusBadge } from "../components/ui/StatusBadge";
-import { BRAND } from "../brand";
+import { estimate } from "../data/fares";
 
 describe("Header", () => {
-  it("has a skip link, the main links, and Get a quote", () => {
+  it("has a skip link, the main links, and Book a vehicle", () => {
     render(<Header />);
     expect(screen.getByText("Skip to content")).toHaveAttribute("href", "#main");
-    expect(screen.getAllByRole("link", { name: "Our numbers" })[0]).toHaveAttribute("href", "#numbers");
-    expect(screen.getAllByRole("link", { name: "Get a quote" })[0]).toHaveAttribute("href", "#quote");
+    for (const l of ["Vehicles", "How it works", "Our numbers", "Technology", "For business"]) expect(screen.getAllByText(l).length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Book a vehicle")[0]).toHaveAttribute("href", "#book");
   });
   it("the phone menu opens and closes, and says so to screen readers", () => {
     render(<Header />);
-    const button = screen.getByRole("button", { name: "Open menu" });
-    expect(button).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(button);
+    const btn = screen.getByRole("button", { name: "Open menu" });
+    expect(btn).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(btn);
     expect(screen.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
-    expect(document.getElementById("mobile-menu")).toBeInTheDocument();
+    expect(document.getElementById("mobile-menu")).not.toBeNull();
   });
 });
 
-describe("Hero", () => {
-  it("the headline, both actions and the four headline numbers", () => {
-    render(<Hero />);
-    expect(screen.getByRole("heading", { level: 1, name: BRAND.tagline })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Get a quote" })).toHaveAttribute("href", "#quote");
-    expect(screen.getByRole("link", { name: "See our numbers" })).toHaveAttribute("href", "#numbers");
-    for (const label of ["cities live", "deliveries a day", "on time", "of the fleet electric"]) expect(screen.getByText(label)).toBeInTheDocument();
-    expect(screen.getByText(/sample data/i)).toBeInTheDocument();
-  });
-  it("without WebGL the flat city shows instead — and it's hidden from screen readers", () => {
+describe("Hero and booking", () => {
+  it("one h1, the booking card, and four headline numbers from the same data as the dashboard", () => {
     const { container } = render(<Hero />);
-    const svg = container.querySelector("svg[aria-hidden='true']");
-    expect(svg).not.toBeNull();
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
+    expect(screen.getByRole("form", { name: "Get a fixed price" })).toBeInTheDocument();
+    expect(container.querySelectorAll("dl dd")).toHaveLength(4);
+    expect(screen.getByText("to assign a driver")).toBeInTheDocument();
+  });
+  it("without WebGL the flat city shows instead — hidden from screen readers", () => {
+    const { container } = render(<Hero />);
+    expect(container.querySelector("svg[aria-hidden='true']")).not.toBeNull();
+  });
+  it("the fare follows the vehicle, is fixed, and the same pickup and drop is refused", () => {
+    render(<BookingCard />);
+    const three = estimate("Peenya", "Koramangala", "3W EV")!;
+    expect(screen.getByText(`₹${three.fare}`)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: /Two-wheeler/ }));
+    const two = estimate("Peenya", "Koramangala", "2W EV")!;
+    expect(two.fare).toBeLessThan(three.fare);
+    expect(screen.getByText(`₹${two.fare}`)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Drop"), { target: { value: "Peenya" } });
+    expect(screen.getByText("Choose a drop that's different from the pickup")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Book now/ })).toBeDisabled();
+  });
+  it("swap exchanges pickup and drop; Book now says plainly it's a demo", () => {
+    render(<BookingCard />);
+    fireEvent.click(screen.getByRole("button", { name: "Swap pickup and drop" }));
+    expect(screen.getByLabelText("Pickup")).toHaveValue("Koramangala");
+    fireEvent.click(screen.getByRole("button", { name: /Book now/ }));
+    expect(screen.getByRole("status")).toHaveTextContent("nothing was booked");
+  });
+});
+
+describe("How it works", () => {
+  it("choosing a step shows that screen in the phone and marks the step", () => {
+    render(<HowItWorks />);
+    const step = screen.getByRole("button", { name: /Pickup with OTP/ });
+    fireEvent.click(step);
+    expect(step).toHaveAttribute("aria-pressed", "true");
+    expect(within(screen.getByLabelText("The customer's app")).getByText("4 8 2 1")).toBeInTheDocument();
   });
 });
 
@@ -46,12 +75,10 @@ describe("KPI tile and status", () => {
     expect(container.querySelector("svg[aria-hidden='true']")).not.toBeNull();
   });
   it("the formula opens from ⓘ; for delivery time, going up is shown as bad", () => {
-    render(<KpiTile label="Average delivery time" value="38 min" change={4.1} upIsGood={false} target="≤ 35 min" status="atRisk"
-      formula="Mean of (delivered time − picked-up time)." />);
+    render(<KpiTile label="Average delivery time" value="41 min" change={4.1} upIsGood={false} target="≤ 60 min" status="onTrack" formula="Average of (dropped − booked)." />);
     const tile = screen.getByRole("article");
-    expect(within(tile).queryByText(/Mean of/)).toBeNull();
-    fireEvent.click(within(tile).getByRole("button", { name: /how average delivery time is worked out/i }));
-    expect(within(tile).getByText(/Mean of/)).toBeInTheDocument();
-    expect(within(tile).getByText("4.1%").parentElement).toHaveClass("text-offTrack");   // red: slower is worse
+    fireEvent.click(within(tile).getByRole("button", { name: "How average delivery time is worked out" }));
+    expect(within(tile).getByText("Average of (dropped − booked).")).toBeInTheDocument();
+    expect(within(tile).getByText("4.1%").parentElement).toHaveClass("text-offTrack");
   });
 });

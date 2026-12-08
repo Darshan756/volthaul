@@ -1,25 +1,36 @@
+import { lazy, Suspense } from "react";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { MockupFrame } from "./mockups/MockupFrame";
-import { MockupA } from "./mockups/MockupA";
-import { MockupB } from "./mockups/MockupB";
-import { MockupC } from "./mockups/MockupC";
+import { Hero } from "./components/hero/Hero";
+import { Promises } from "./components/sections/Promises";
+import { Vehicles } from "./components/sections/Vehicles";
+import { HowItWorks } from "./components/sections/HowItWorks";
+import { UnderTheHood } from "./components/sections/UnderTheHood";
+import { ForBusiness } from "./components/sections/ForBusiness";
+import { Container } from "./components/ui/Layout";
 
-// For comparing: ?mockup=a | b | c shows one of the three homepage mockups (all built from the approved rules).
-const MOCKUPS = {
-  a: { name: "Mockup A · Map-first", idea: "The service leads, the 3D map proves it; KPIs as big tiles then charts.", Page: MockupA },
-  b: { name: "Mockup B · Numbers-first", idea: "Live KPIs right under the headline; a dashboard with a side filter panel.", Page: MockupB },
-  c: { name: "Mockup C · Journey", idea: "Follow one parcel through five stages, each with its KPI; KPIs in tabs.", Page: MockupC },
-} as const;
+// The dashboard (charts) loads after the rest of the page (rule 19); its space is held so nothing jumps (CLS).
+const Dashboard = lazy(() => import("./components/sections/Dashboard"));
 
 export default function App() {
-  const key = (new URLSearchParams(window.location.search).get("mockup") ?? "a").toLowerCase() as keyof typeof MOCKUPS;
-  const { name, idea, Page } = MOCKUPS[key] ?? MOCKUPS.a;
   return (
-    <MockupFrame name={name} idea={idea}>
+    <>
+      <div className="border-b border-accent bg-accent-soft">
+        <Container className="py-2 text-label"><strong className="text-accent-text">Mockup D</strong> · on-demand goods transport · built from the approved rules</Container>
+      </div>
       <Header />
-      <main id="main"><Page /></main>
+      <main id="main">
+        <Hero />
+        <Promises />
+        <Vehicles />
+        <HowItWorks />
+        <Suspense fallback={<section id="numbers" aria-busy="true" aria-label="Our numbers — loading" className="h-visual-lg bg-surface" />}>
+          <Dashboard />
+        </Suspense>
+        <UnderTheHood />
+        <ForBusiness />
+      </main>
       <Footer />
-    </MockupFrame>
+    </>
   );
 }

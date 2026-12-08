@@ -8,7 +8,7 @@ import { Button } from "./ui/Button";
 // nothing is sent anywhere.
 type Fields = { name: string; company: string; phone: string; email: string; city: string; volume: string };
 const EMPTY: Fields = { name: "", company: "", phone: "", email: "", city: "", volume: "" };
-const VOLUMES = ["Under 1,000", "1,000–10,000", "10,000–1,00,000", "Over 1,00,000"];
+const VOLUMES = ["Under 50", "50–500", "500–5,000", "Over 5,000"];
 
 function check(v: Fields) {
   const e: Partial<Record<keyof Fields, string>> = {};
@@ -17,7 +17,7 @@ function check(v: Fields) {
   if (!/^[6-9]\d{9}$/.test(v.phone.replace(/\D/g, "").slice(-10)) || v.phone.replace(/\D/g, "").length < 10) e.phone = "Enter a 10-digit mobile number, like 98450 12345";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = "Enter an email address in the right format, like name@company.com";
   if (!v.city) e.city = "Choose a city";
-  if (!v.volume) e.volume = "Choose roughly how many parcels you send a month";
+  if (!v.volume) e.volume = "Choose roughly how many trips you need a month";
   return e;
 }
 
@@ -66,7 +66,7 @@ export function QuoteForm() {
         {field("email", "Work email", <input id="q-email" className={box("email")} type="email" inputMode="email" autoComplete="email" value={v.email} onChange={set("email")} aria-invalid={!!errors.email} aria-describedby={described("email")} />)}
         {field("city", "City", <select id="q-city" className={box("city")} value={v.city} onChange={set("city")} aria-invalid={!!errors.city} aria-describedby={described("city")}>
           <option value="">Choose a city</option>{CITIES.map((c) => <option key={c}>{c}</option>)}<option>Another city</option></select>)}
-        {field("volume", "Parcels a month", <select id="q-volume" className={box("volume")} value={v.volume} onChange={set("volume")} aria-invalid={!!errors.volume} aria-describedby={described("volume")}>
+        {field("volume", "Trips a month", <select id="q-volume" className={box("volume")} value={v.volume} onChange={set("volume")} aria-invalid={!!errors.volume} aria-describedby={described("volume")}>
           <option value="">Choose a range</option>{VOLUMES.map((x) => <option key={x}>{x}</option>)}</select>)}
       </div>
       <div className="flex flex-wrap items-center gap-4">

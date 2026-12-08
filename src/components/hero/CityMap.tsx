@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { CityFallback } from "./CityFallback";
 
 // The 3D city as a dark map card (rules 9, 18): three.js loads after the page text; still with reduced motion; paused off
@@ -8,7 +8,7 @@ function canWebGL() {
   try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; }
 }
 
-export function CityMap({ className = "", caption = "Routes from the Peenya hub · illustration" }: { className?: string; caption?: string }) {
+export function CityMap({ className = "", caption = "Trips across the city · illustration", children }: { className?: string; caption?: string; children?: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const [webgl] = useState(canWebGL);
   const [still, setStill] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
@@ -28,6 +28,7 @@ export function CityMap({ className = "", caption = "Routes from the Peenya hub 
       <p className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1 text-label text-text shadow-card">
         <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />{caption}
       </p>
+      {children}
     </div>
   );
 }

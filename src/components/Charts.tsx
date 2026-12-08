@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { colors } from "../theme/tokens";
-import { byHour, daily, failReasons, inr, type Filter } from "../data/kpis";
+import { byHour, cancelReasons, daily, inr, type Filter } from "../data/kpis";
 import { HEATMAP } from "../data/sample";
 
 // Charts (rules 13, 17): the chart type answers one question; bars start at zero; the target is drawn; every chart has a
@@ -31,16 +31,16 @@ function ChartCard({ title, summary, table, children }: { title: string; summary
 }
 
 export function DeliveriesChart({ f }: { f: Filter }) {
-  const d = daily(f), avg = d.reduce((a, b) => a + b.delivered, 0) / (d.length || 1);
+  const d = daily(f), avg = d.reduce((a, b) => a + b.completed, 0) / (d.length || 1);
   return (
-    <ChartCard title="Deliveries per day" summary={`About ${inr(avg)} deliveries a day over the last ${f.days} days, busier at weekends.`}
-      table={{ head: ["Date", "Deliveries", "On time %"], rows: d.map((x) => [x.label, inr(x.delivered), x.onTimePct]) }}>
+    <ChartCard title="Trips completed per day" summary={`About ${inr(avg)} trips a day over the last ${f.days} days, busier at weekends.`}
+      table={{ head: ["Date", "Trips", "On time %"], rows: d.map((x) => [x.label, inr(x.completed), x.onTimePct]) }}>
       <ResponsiveContainer><BarChart data={d} margin={{ left: 0, right: 8, top: 8 }}>
         <CartesianGrid vertical={false} stroke={colors.line} />
         <XAxis dataKey="label" tick={AXIS} tickLine={false} axisLine={{ stroke: colors.line }} minTickGap={24} />
         <YAxis tick={AXIS} tickLine={false} axisLine={false} width={52} tickFormatter={(v) => inr(v)} />
         <Tooltip formatter={(v: number) => inr(v)} />
-        <Bar dataKey="delivered" name="Deliveries" fill={colors.chart[0]} radius={[4, 4, 0, 0]} />
+        <Bar dataKey="completed" name="Trips" fill={colors.chart[0]} radius={[4, 4, 0, 0]} />
       </BarChart></ResponsiveContainer>
     </ChartCard>
   );
@@ -63,15 +63,15 @@ export function OnTimeByHourChart({ f }: { f: Filter }) {
   );
 }
 
-export function FailReasonsChart({ f }: { f: Filter }) {
-  const d = failReasons(f);
+export function CancelReasonsChart({ f }: { f: Filter }) {
+  const d = cancelReasons(f);
   return (
-    <ChartCard title="Why first attempts fail" summary={`${d[0].reason} is the top reason (${d[0].pct}%) — fixed with live ETAs and doorstep OTP calls.`}
+    <ChartCard title="Why bookings get cancelled" summary={`"${d[0].reason}" is the top reason (${d[0].pct}%) — so faster matching cuts cancellations most.`}
       table={{ head: ["Reason", "Share %", "Orders"], rows: d.map((x) => [x.reason, x.pct, inr(x.count)]) }}>
       <ResponsiveContainer><BarChart data={d} layout="vertical" margin={{ left: 8, right: 16 }}>
         <CartesianGrid horizontal={false} stroke={colors.line} />
         <XAxis type="number" tick={AXIS} tickLine={false} axisLine={false} unit="%" domain={[0, "dataMax"]} />
-        <YAxis type="category" dataKey="reason" tick={AXIS} tickLine={false} axisLine={false} width={150} />
+        <YAxis type="category" dataKey="reason" tick={AXIS} tickLine={false} axisLine={false} width={170} />
         <Tooltip formatter={(v: number) => `${v}%`} />
         <Bar dataKey="pct" name="Share" fill={colors.chart[1]} radius={[0, 4, 4, 0]} />
       </BarChart></ResponsiveContainer>
@@ -82,7 +82,7 @@ export function FailReasonsChart({ f }: { f: Filter }) {
 export function UtilisationHeatmap() {
   const alpha = (u: number) => Math.round(40 + (u - 0.5) * 420).toString(16).padStart(2, "0");   // stronger = busier
   return (
-    <ChartCard title="Fleet utilisation by day and hour" summary="Busiest on weekday evenings and weekends (above 80%); mornings have spare capacity for B2B runs."
+    <ChartCard title="Fleet utilisation by day and hour" summary="Driver-partners are busiest on weekday evenings and weekends; mornings have spare capacity — where business bookings get a lower price."
       table={{ head: ["Day", ...HEATMAP[0].hours.map((h) => `${h.hour}:00`)], rows: HEATMAP.map((d) => [d.day, ...d.hours.map((h) => Math.round(h.util * 100))]) }}>
       <div className="grid h-full grid-cols-1 content-center gap-1 overflow-x-auto">
         {HEATMAP.map((d) => (
