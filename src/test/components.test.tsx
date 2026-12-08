@@ -93,3 +93,15 @@ describe("KPI tile and status", () => {
     expect(within(tile).getByText("4.1%").parentElement).toHaveClass("text-offTrack");
   });
 });
+
+import { Footer } from "../components/Footer";
+describe("Footer", () => {
+  it("every link goes to a section on this page, and it says plainly the data is sample", () => {
+    const { container } = render(<Footer />);
+    const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    expect(hrefs.length).toBeGreaterThan(6);
+    for (const h of hrefs) expect(h).toMatch(/^#(top|book|services|flow|numbers|technology|quote)$/);
+    expect(screen.getByText(/every figure, price, driver and booking is sample data/)).toBeInTheDocument();
+    for (const t of ["Vehicles", "Company", "Cities"]) expect(screen.getByRole("heading", { name: t })).toBeInTheDocument();
+  });
+});
