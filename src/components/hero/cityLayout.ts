@@ -4,7 +4,8 @@
 import { PLACES } from "../../data/fares";
 
 export const STREET = 2.4;          // distance between streets
-export const SPAN = 4;              // streets from -SPAN..SPAN in each direction
+export const SX = 9, SZ = 3;        // a wide, shallow city: streets −SX..SX across, −SZ..SZ deep (it sits in a short band)
+export const EX = SX * STREET + STREET / 2, EZ = SZ * STREET + STREET / 2;   // the ground's half-width and half-depth
 export type P = [number, number];   // x, z on the ground
 
 function rng(seed: number) {        // small seeded random (mulberry32): the same city on every visit
@@ -18,8 +19,8 @@ function rng(seed: number) {        // small seeded random (mulberry32): the sam
 
 // each booking-card place sits at the street corner nearest its real position (north up: west → −x, north → −z)
 const CELL: Record<(typeof PLACES)[number]["name"], P> = {
-  Peenya: [-4, -4], Yeshwanthpur: [-3, -4], Hebbal: [-1, -4], Indiranagar: [0, -2],
-  Koramangala: [0, 0], Jayanagar: [-1, 1], Whitefield: [4, -1], "Electronic City": [1, 4],
+  Peenya: [-6, -3], Yeshwanthpur: [-4, -2], Hebbal: [-1, -3], Indiranagar: [2, -1],
+  Koramangala: [1, 1], Jayanagar: [-2, 2], Whitefield: [6, -1], "Electronic City": [3, 3],
 };
 export function placeAt(name: string): P {
   const c = CELL[name as keyof typeof CELL] ?? [0, 0];
@@ -35,15 +36,15 @@ export type Building = { x: number; z: number; w: number; d: number; h: number }
 export const BLOCKS: Block[] = [];
 export const BUILDINGS: Building[] = (() => {
   const r = rng(11), out: Building[] = [];
-  for (let i = -SPAN; i < SPAN; i++) for (let j = -SPAN; j < SPAN; j++) {
+  for (let i = -SX; i < SX; i++) for (let j = -SZ; j < SZ; j++) {
     const x = (i + 0.5) * STREET, z = (j + 0.5) * STREET, park = r() < 0.12;
     BLOCKS.push({ x, z, park });
     if (park) continue;
     const n = 2 + Math.floor(r() * 3);                                   // 2–4 buildings per block
     for (let k = 0; k < n; k++) {
       const w = 0.45 + r() * 0.55, d = 0.45 + r() * 0.55;
-      const centre = 1 - Math.hypot(x, z) / (SPAN * STREET * 1.4);       // taller towards the middle, like a city centre
-      out.push({ x: x + (r() - 0.5) * 0.95, z: z + (r() - 0.5) * 0.95, w, d, h: 0.3 + r() * 0.9 + centre * 1.6 * r() });
+      const centre = Math.max(0, 1 - Math.hypot(x, z) / (EX * 0.9));     // a little taller towards the middle — kept low: a map, not a skyline
+      out.push({ x: x + (r() - 0.5) * 0.95, z: z + (r() - 0.5) * 0.95, w, d, h: 0.18 + r() * 0.45 + centre * 0.6 * r() });
     }
   }
   return out;
@@ -51,10 +52,11 @@ export const BUILDINGS: Building[] = (() => {
 
 // other traffic: vehicles going up and down whole streets
 export const TRAFFIC: { route: P[]; offset: number; speed: number }[] = (() => {
-  const r = rng(5), out: { route: P[]; offset: number; speed: number }[] = [], E = SPAN * STREET;
-  for (let k = 0; k < 12; k++) {
-    const line = (Math.floor(r() * (SPAN * 2 + 1)) - SPAN) * STREET, along = r() < 0.5;
-    out.push({ route: along ? [[-E, line], [E, line]] : [[line, -E], [line, E]], offset: r(), speed: 0.03 + r() * 0.03 });
+  const r = rng(5), out: { route: P[]; offset: number; speed: number }[] = [];
+  for (let k = 0; k < 14; k++) {
+    const along = r() < 0.6;
+    const line = along ? (Math.floor(r() * (SZ * 2 + 1)) - SZ) * STREET : (Math.floor(r() * (SX * 2 + 1)) - SX) * STREET;
+    out.push({ route: along ? [[-EX, line], [EX, line]] : [[line, -EZ], [line, EZ]], offset: r(), speed: 0.015 + r() * 0.02 });
   }
   return out;
 })();
