@@ -1,5 +1,5 @@
 // The brand in one place: change the name here and it changes everywhere (title, header, footer, copy).
-// A placeholder name.
+// A placeholder name — change it here and it changes everywhere.
 export const BRAND = {
   name: "SwiftLane Logistics",
   short: "SwiftLane",
