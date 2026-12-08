@@ -15,7 +15,7 @@ the service and shows its **delivery KPIs**, with filters, targets and charts.
 
 | Section | What it shows | Why it's there |
 |---|---|---|
-| **Hero** | The promise ("Move anything across town. Pay the price you see."), a **fixed-fare booking card**, and a **3D map of that exact trip** | The service in one look; the 3D is connected to the UI, not decoration |
+| **Hero** | The promise ("Move anything across town. No surge. No surprises."), a **fixed-fare booking card**, and a **3D map of that exact trip** | The service in one look; the 3D is connected to the UI, not decoration |
 | **Why us** | Fixed price (no surge) · electric first · numbers in the open | What sets it apart from surge-priced marketplaces |
 | **Vehicles** | Two-wheeler / three-wheeler / mini truck: load, space, base fare, per-km rate, arrival time | The facts someone needs to choose a vehicle |
 | **How it works** | Book → driver assigned → pickup with OTP → on the way → delivered, with **the app screen for each step** in a phone frame | The customer journey, and the KPI each step moves |
