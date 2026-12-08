@@ -1,4 +1,4 @@
-# SwiftLane — on-demand goods transport (demo)
+# VoltHaul — on-demand goods transport (demo)
 
 A one-page website for a made-up, **on-demand intra-city goods transport** service: customers book a two-wheeler,
 three-wheeler or mini truck to move goods across town, and a nearby driver-partner picks up and drops. The page introduces
@@ -6,7 +6,7 @@ the service and shows its **delivery KPIs**, with filters, targets and charts.
 
 **Live site:** _link added after deploy_ · **Built for:** a take-home assignment (logistics homepage + KPI section)
 
-> SwiftLane is fictional. Every figure, price, driver and booking on the site is sample data generated in the browser, and
+> VoltHaul is fictional. Every figure, price, driver and booking on the site is sample data generated in the browser, and
 > nothing typed into the forms is sent anywhere.
 
 ---
