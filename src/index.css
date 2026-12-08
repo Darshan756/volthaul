@@ -3,13 +3,14 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { @apply bg-page text-ink font-sans text-body antialiased; }
-  /* visible keyboard focus everywhere */
-  :focus-visible { @apply outline outline-2 outline-offset-2 outline-primary; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }   /* sections land below the sticky header (focus never hidden, WCAG 2.4.11) */
+  body { @apply bg-page font-sans text-body text-text antialiased; }
+  /* focus: a 3 px blue ring with a 2 px white gap — two colours, visible on white and on the dark map (GOV.UK pattern) */
+  :focus { outline: none; }
+  :focus-visible { box-shadow: 0 0 0 2px theme("colors.white"), 0 0 0 5px theme("colors.primary.DEFAULT"); border-radius: theme("borderRadius.sm"); }
   .tabular { font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
   }
 }

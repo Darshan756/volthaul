@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { colors } from "../theme/tokens";
+import { colors, fontFamily, fontSize, screens, sizes } from "../theme/tokens";
 
 // The design-system rules, checked automatically.
 const SRC = join(__dirname, "..");
@@ -27,18 +27,37 @@ describe("design-system rules", () => {
     const offenders = code.filter((f) => /\b[a-z-]+-\[[^\]]+\]/.test(readFileSync(f, "utf8")));
     expect(offenders).toEqual([]);
   });
-  it("every text colour passes WCAG AA (4.5:1) on white and on the page background", () => {
-    for (const c of [colors.ink.DEFAULT, colors.primary.DEFAULT, colors.accent.text, colors.muted, colors.onTrack.DEFAULT, colors.atRisk.DEFAULT, colors.offTrack.DEFAULT]) {
+  it("every text colour passes WCAG AA (4.5:1) on white and on the page (rule 3)", () => {
+    for (const c of [colors.text.DEFAULT, colors.text.muted, colors.primary.DEFAULT, colors.accent.text, colors.onTrack.DEFAULT, colors.atRisk.DEFAULT, colors.offTrack.DEFAULT]) {
       expect(contrast(c, colors.white), c).toBeGreaterThanOrEqual(4.5);
       expect(contrast(c, colors.page), c).toBeGreaterThanOrEqual(4.5);
     }
   });
-  it("white button text on primary passes, and the orange accent is only bright enough on the dark ink", () => {
+  it("input and chip borders reach 3:1 (WCAG 1.4.11); the plain line colour is never used for controls", () => {
+    expect(contrast(colors.control, colors.white)).toBeGreaterThanOrEqual(3);
+    expect(contrast(colors.control, colors.page)).toBeGreaterThanOrEqual(3);
+    const offenders = code.filter((f) => /<(input|select|textarea|button)[^>]*border-line/.test(readFileSync(f, "utf8")));
+    expect(offenders).toEqual([]);
+  });
+  it("white text on the action colour passes; the orange accent is a graphic (≥ 3:1), and bright on the map", () => {
     expect(contrast(colors.white, colors.primary.DEFAULT)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(colors.accent.DEFAULT, colors.ink.DEFAULT)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(colors.accent.DEFAULT, colors.white)).toBeLessThan(3);       // why it's never text on white
+    expect(contrast(colors.accent.DEFAULT, colors.white)).toBeGreaterThanOrEqual(3);
+    expect(contrast(colors.accent.onMap, colors.map.ground)).toBeGreaterThanOrEqual(4.5);
   });
   it("the brand colour is not a status colour (buttons never look like 'on track')", () => {
     expect([colors.onTrack.DEFAULT, colors.atRisk.DEFAULT, colors.offTrack.DEFAULT]).not.toContain(colors.primary.DEFAULT);
+  });
+  it("typography B: IBM Plex Sans for text, IBM Plex Mono for figures; body 16 px, nothing to read under 14 (rule 2)", () => {
+    expect(fontFamily.sans[0]).toBe("IBM Plex Sans");
+    expect(fontFamily.mono[0]).toBe("IBM Plex Mono");
+    expect(fontSize.body[0]).toBe("1rem");
+    expect(fontSize.label[0]).toBe("0.875rem");
+    for (const k of ["display", "h1", "h2", "h3", "lead", "kpi"] as const) expect(fontSize[k][0]).toMatch(/^clamp\(\d/);   // fluid, bounded in rem
+    expect(sizes.maxWidth.prose).toBe("66ch");
+  });
+  it("screen sizes are Material 3's window classes (rule 11) and targets 44 / 48 (rule 13)", () => {
+    expect(screens).toEqual({ md: "600px", lg: "840px", xl: "1200px" });
+    expect(sizes.minHeight.target).toBe("44px");
+    expect(sizes.minHeight.main).toBe("48px");
   });
 });

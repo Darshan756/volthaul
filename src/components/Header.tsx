@@ -1,42 +1,48 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { BRAND } from "../brand";
 import { ButtonLink } from "./ui/Button";
 import { Container } from "./ui/Layout";
-import { colors } from "../theme/tokens";
+import { Logo } from "./Logo";
 
-const LINKS = [["Services", "#services"], ["How it works", "#flow"], ["Our numbers", "#numbers"], ["Technology", "#technology"]] as const;
+export const NAV = [["Services", "services"], ["How it works", "flow"], ["Our numbers", "numbers"], ["Technology", "technology"]] as const;
 
-// Sticky header on the ink colour. Phones: the menu folds into a button (aria-expanded) so nothing scrolls sideways.
+// The sticky header (rules 4, 10, 11, 13): light, with a skip link first; the menu folds into a button below expanded (840);
+// the link for the section on screen is marked (aria-current) so visitors know where they are.
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [here, setHere] = useState<string | null>(null);
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setHere(e.target.id)), { rootMargin: "-45% 0px -50% 0px" });
+    NAV.forEach(([, id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+  const link = (label: string, id: string, onPhone = false) => (
+    <a href={`#${id}`} aria-current={here === id ? "true" : undefined} onClick={() => setOpen(false)}
+      className={`inline-flex min-h-target items-center rounded-sm px-3 font-semibold ${onPhone ? "text-body" : "text-label"} ${here === id ? "text-primary" : "text-text-muted hover:text-text"}`}>{label}</a>
+  );
   return (
-    <header className="sticky top-0 z-50 border-b border-ink-line bg-ink text-white">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:rounded-sm focus:bg-white focus:px-3 focus:py-2 focus:text-ink">Skip to content</a>
-      <Container className="flex min-h-bar items-center justify-between gap-4 py-2">
-        <a href="#top" className="flex min-h-target items-center gap-2 text-h3 font-bold" aria-label={`${BRAND.name} — home`}>
-          <svg aria-hidden="true" viewBox="0 0 32 32" className="h-8 w-8"><rect width="32" height="32" rx="8" fill={colors.primary.DEFAULT} /><path d="M7 20h12l6-8" stroke={colors.accent.DEFAULT} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /><circle cx="25" cy="12" r="2.5" fill={colors.white} /></svg>
-          <span>{BRAND.short}</span>
-        </a>
+    <header className="sticky top-0 z-50 border-b border-line bg-surface/95 shadow-card backdrop-blur">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-3 focus:py-2">Skip to content</a>
+      <Container className="flex min-h-bar items-center justify-between gap-4">
+        <a href="#top" className="flex min-h-target items-center rounded-sm" aria-label={`${BRAND.name} — home`}><Logo /></a>
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {LINKS.map(([l, h]) => <li key={h}><a href={h} className="inline-flex min-h-target items-center rounded-sm px-3 text-label font-semibold text-white/85 hover:text-white">{l}</a></li>)}
-          </ul>
+          <ul className="flex items-center gap-1">{NAV.map(([l, id]) => <li key={id}>{link(l, id)}</li>)}</ul>
         </nav>
         <div className="flex items-center gap-2">
-          <ButtonLink href="#quote" className="hidden sm:inline-flex">Get a quote</ButtonLink>
-          <button type="button" className="grid min-h-target min-w-target place-items-center rounded-sm lg:hidden" aria-expanded={open} aria-controls="mobile-menu"
+          <ButtonLink href="#quote" className="hidden md:inline-flex">Get a quote</ButtonLink>
+          <button type="button" className="grid min-h-target min-w-target place-items-center rounded-sm text-text lg:hidden" aria-expanded={open} aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((v) => !v)}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round">
-              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
+            {open ? <X aria-hidden="true" size={24} /> : <Menu aria-hidden="true" size={24} />}
           </button>
         </div>
       </Container>
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-ink-line lg:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-line bg-surface lg:hidden">
           <Container className="flex flex-col py-2">
-            {LINKS.map(([l, h]) => <a key={h} href={h} onClick={() => setOpen(false)} className="flex min-h-target items-center text-body font-semibold">{l}</a>)}
-            <ButtonLink href="#quote" onClick={() => setOpen(false)} className="my-2 sm:hidden">Get a quote</ButtonLink>
+            {NAV.map(([l, id]) => <span key={id}>{link(l, id, true)}</span>)}
+            <ButtonLink href="#quote" onClick={() => setOpen(false)} className="my-2 md:hidden">Get a quote</ButtonLink>
           </Container>
         </nav>
       )}

@@ -7,8 +7,8 @@ import { colors } from "../../theme/tokens";
 // The hero's 3D city (three.js through React Three Fiber). Loaded lazily after the page text, hidden from screen readers
 // (the words carry the message), still when the visitor asks for reduced motion, paused when scrolled out of view.
 // Colours are the design tokens: ink navy ground and buildings, primary blue hub, accent orange routes and vehicles.
-const C = { ground: colors.ink.DEFAULT, street: colors.ink.line, building: colors.city.building, buildingTop: colors.city.buildingTall,
-  hub: colors.primary.DEFAULT, accent: colors.accent.DEFAULT, white: colors.white, sky: colors.city.sky };
+const C = { ground: colors.map.ground, street: colors.map.street, building: colors.map.building, buildingTop: colors.map.buildingTall,
+  hub: colors.primary.DEFAULT, accent: colors.accent.onMap, white: colors.white, sky: colors.map.sky };
 const VEHICLES_PER_ROUTE = 2;
 
 function Ground() {

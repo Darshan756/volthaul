@@ -40,10 +40,10 @@ describe("Hero", () => {
 });
 
 describe("KPI tile and status", () => {
-  it("a status is never colour alone: the word and an icon", () => {
-    render(<StatusBadge status="atRisk" />);
+  it("a status is never colour alone: the word and an icon (hidden from screen readers — the word carries it)", () => {
+    const { container } = render(<StatusBadge status="atRisk" />);
     expect(screen.getByText("At risk")).toBeInTheDocument();
-    expect(screen.getByText("!")).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector("svg[aria-hidden='true']")).not.toBeNull();
   });
   it("the formula opens from ⓘ; for delivery time, going up is shown as bad", () => {
     render(<KpiTile label="Average delivery time" value="38 min" change={4.1} upIsGood={false} target="≤ 35 min" status="atRisk"
@@ -52,6 +52,6 @@ describe("KPI tile and status", () => {
     expect(within(tile).queryByText(/Mean of/)).toBeNull();
     fireEvent.click(within(tile).getByRole("button", { name: /how average delivery time is worked out/i }));
     expect(within(tile).getByText(/Mean of/)).toBeInTheDocument();
-    expect(within(tile).getByText("4.1%")).toHaveClass("text-offTrack");            // red: slower is worse
+    expect(within(tile).getByText("4.1%").parentElement).toHaveClass("text-offTrack");   // red: slower is worse
   });
 });
