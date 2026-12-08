@@ -1,21 +1,17 @@
-import { BUILDINGS, DROPS, HUB, ROUTES, SPAN, STREET } from "./cityLayout";
+import { BLOCKS, BUILDINGS, SPAN, STREET, placeAt, tripRoute } from "./cityLayout";
 import { colors } from "../../theme/tokens";
 
-// The same city as a flat picture, for devices without WebGL and while the 3D loads (no layout jump).
-export function CityFallback() {
-  const R = SPAN * STREET + STREET / 2;
+// The same city and trip as a flat picture, for devices without WebGL and while the 3D loads (no layout jump).
+export function CityFallback({ from = "Peenya", to = "Koramangala" }: { from?: string; to?: string }) {
+  const R = SPAN * STREET + STREET / 2, route = tripRoute(from, to), a = placeAt(from), b = placeAt(to);
   return (
     <svg aria-hidden="true" viewBox={`${-R} ${-R} ${R * 2} ${R * 2}`} className="h-full w-full" preserveAspectRatio="xMidYMid slice">
       <rect x={-R} y={-R} width={R * 2} height={R * 2} fill={colors.map.ground} />
-      {Array.from({ length: SPAN * 2 + 1 }, (_, k) => (k - SPAN) * STREET).map((v) => (
-        <g key={v} stroke={colors.map.street} strokeWidth={0.28}>
-          <line x1={v} y1={-R} x2={v} y2={R} /><line x1={-R} y1={v} x2={R} y2={v} />
-        </g>
-      ))}
-      {BUILDINGS.map((b, i) => <rect key={i} x={b.x - b.w / 2} y={b.z - b.d / 2} width={b.w} height={b.d} rx={0.08} fill={b.h > 2.2 ? colors.map.buildingTall : colors.map.building} />)}
-      {ROUTES.map((r, i) => <polyline key={i} points={r.map((p) => p.join(",")).join(" ")} fill="none" stroke={colors.accent.onMap} strokeWidth={0.12} strokeDasharray="0.4 0.3" />)}
-      <rect x={HUB[0] - 0.75} y={HUB[1] - 0.55} width={1.5} height={1.1} rx={0.12} fill={colors.primary.DEFAULT} />
-      {DROPS.map(([x, z], i) => <circle key={i} cx={x} cy={z} r={0.25} fill={colors.accent.onMap} />)}
+      {BLOCKS.map((k, i) => <rect key={i} x={k.x - STREET / 2 + 0.18} y={k.z - STREET / 2 + 0.18} width={STREET - 0.36} height={STREET - 0.36} rx={0.1} fill={k.park ? colors.map.park : colors.map.block} />)}
+      {BUILDINGS.map((k, i) => <rect key={i} x={k.x - k.w / 2} y={k.z - k.d / 2} width={k.w} height={k.d} rx={0.06} fill={k.h > 1.4 ? colors.map.buildingTall : colors.map.building} stroke={colors.line} strokeWidth={0.03} />)}
+      <polyline points={route.map((p) => p.join(",")).join(" ")} fill="none" stroke={colors.primary.DEFAULT} strokeWidth={0.26} strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={a[0]} cy={a[1]} r={0.35} fill={colors.primary.DEFAULT} stroke={colors.white} strokeWidth={0.1} />
+      <circle cx={b[0]} cy={b[1]} r={0.35} fill={colors.accent.text} stroke={colors.white} strokeWidth={0.1} />
     </svg>
   );
 }

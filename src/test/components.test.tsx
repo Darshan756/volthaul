@@ -37,6 +37,17 @@ describe("Hero and booking", () => {
     const { container } = render(<Hero />);
     expect(container.querySelector("svg[aria-hidden='true']")).not.toBeNull();
   });
+  it("the map shows the booking card's trip: change the vehicle or the drop and the map follows", () => {
+    const { container } = render(<Hero />);
+    const map = container.querySelector("div[aria-hidden='true'].shadow-raised") as HTMLElement;
+    expect(map).toHaveTextContent("Three-wheeler");
+    fireEvent.click(screen.getByRole("radio", { name: /Mini truck/ }));
+    expect(map).toHaveTextContent("Mini truck");
+    fireEvent.change(screen.getByLabelText("Drop"), { target: { value: "Whitefield" } });
+    const e = estimate("Peenya", "Whitefield", "Mini truck")!;
+    expect(map).toHaveTextContent(`${e.roadKm} km`);
+    expect(map).toHaveTextContent(`₹${e.fare}`);
+  });
   it("the fare follows the vehicle, is fixed, and the same pickup and drop is refused", () => {
     render(<BookingCard />);
     const three = estimate("Peenya", "Koramangala", "3W EV")!;

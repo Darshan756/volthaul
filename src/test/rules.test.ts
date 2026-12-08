@@ -39,10 +39,12 @@ describe("design-system rules", () => {
     const offenders = code.filter((f) => /<(input|select|textarea|button)[^>]*border-line/.test(readFileSync(f, "utf8")));
     expect(offenders).toEqual([]);
   });
-  it("white text on the action colour passes; the orange accent is a graphic (≥ 3:1), and bright on the map", () => {
+  it("white text on the action colour passes; the orange accent is a graphic (≥ 3:1), and the route and pins stand out on the light map", () => {
     expect(contrast(colors.white, colors.primary.DEFAULT)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(colors.accent.DEFAULT, colors.white)).toBeGreaterThanOrEqual(3);
-    expect(contrast(colors.accent.onMap, colors.map.ground)).toBeGreaterThanOrEqual(4.5);
+    // the light 3D map: the route (blue) and the pins (blue, deep orange) stand out from the streets at ≥ 3:1 (WCAG 1.4.11)
+    expect(contrast(colors.primary.DEFAULT, colors.map.ground)).toBeGreaterThanOrEqual(3);
+    expect(contrast(colors.accent.text, colors.map.ground)).toBeGreaterThanOrEqual(3);
   });
   it("the brand colour is not a status colour (buttons never look like 'on track')", () => {
     expect([colors.onTrack.DEFAULT, colors.atRisk.DEFAULT, colors.offTrack.DEFAULT]).not.toContain(colors.primary.DEFAULT);

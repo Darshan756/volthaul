@@ -18,7 +18,7 @@ export const colors = {
   onTrack: { DEFAULT: "#15803D", soft: "#E8F5EC" },              // status only, always with an icon and the word
   atRisk: { DEFAULT: "#B45309", soft: "#FEF4E6" },
   offTrack: { DEFAULT: "#B91C1C", soft: "#FDECEC" },
-  map: { ground: "#0F172A", street: "#1E293B", building: "#1A2B45", buildingTall: "#22395C", sky: "#9DB7D5" }, // the 3D map card
+  map: { ground: "#DCE3EC", block: "#F1F5F9", building: "#FFFFFF", buildingTall: "#E8EDF4", park: "#D8EEDF", traffic: "#94A3B8", sky: "#FFFFFF" }, // the light 3D map: streets, blocks, buildings, parks, other traffic
   chart: ["#1D4ED8", "#EA580C", "#64748B", "#0F766E"],            // series order: primary, accent, two neutrals (colour-blind safe pairs)
 } as const;
 

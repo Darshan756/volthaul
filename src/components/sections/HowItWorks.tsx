@@ -18,13 +18,13 @@ function MiniMap({ step }: { step: number }) {
   const x = 40 + along * 200, y = 150 - along * 90;
   return (
     <svg viewBox="0 0 280 200" className="h-full w-full" aria-hidden="true">
-      <rect width="280" height="200" fill={colors.map.ground} />
-      {[30, 80, 130, 180].map((v) => <rect key={`h${v}`} x="0" y={v} width="280" height="6" fill={colors.map.street} />)}
-      {[50, 120, 190, 250].map((v) => <rect key={`v${v}`} x={v} y="0" width="6" height="200" fill={colors.map.street} />)}
-      <path d="M40 150 L120 150 L120 100 L190 100 L190 60 L240 60" stroke={colors.accent.onMap} strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <rect width="280" height="200" fill={colors.map.block} />
+      {[30, 80, 130, 180].map((v) => <rect key={`h${v}`} x="0" y={v} width="280" height="6" fill={colors.map.ground} />)}
+      {[50, 120, 190, 250].map((v) => <rect key={`v${v}`} x={v} y="0" width="6" height="200" fill={colors.map.ground} />)}
+      <path d="M40 150 L120 150 L120 100 L190 100 L190 60 L240 60" stroke={colors.primary.DEFAULT} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="40" cy="150" r="8" fill={colors.primary.DEFAULT} stroke={colors.white} strokeWidth="2" />
-      <circle cx="240" cy="60" r="8" fill={colors.accent.onMap} stroke={colors.white} strokeWidth="2" />
-      {step >= 1 && <circle cx={x} cy={y} r="6" fill={colors.white} />}
+      <circle cx="240" cy="60" r="8" fill={colors.accent.text} stroke={colors.white} strokeWidth="2" />
+      {step >= 1 && <circle cx={x} cy={y} r="7" fill={colors.accent.DEFAULT} stroke={colors.white} strokeWidth="2" />}
     </svg>
   );
 }

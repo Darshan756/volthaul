@@ -9,10 +9,15 @@ import { Button } from "./ui/Button";
 // A demo: "Book now" sends nothing.
 export const VEHICLE_ICON = { "2W EV": Bike, "3W EV": Truck, "Mini truck": TruckBig } as const;
 
-export function BookingCard() {
-  const [from, setFrom] = useState("Peenya");
-  const [to, setTo] = useState("Koramangala");
-  const [vehicle, setVehicle] = useState<Vehicle>("3W EV");
+export type Trip = { from: string; to: string; vehicle: Vehicle };
+export const START_TRIP: Trip = { from: "Peenya", to: "Koramangala", vehicle: "3W EV" };
+
+// controlled by the hero (so the 3D map draws the same trip), or on its own when used alone
+export function BookingCard({ trip, onTrip }: { trip?: Trip; onTrip?: (t: Trip) => void }) {
+  const [own, setOwn] = useState<Trip>(START_TRIP);
+  const { from, to, vehicle } = trip ?? own;
+  const update = (t: Partial<Trip>) => { const next = { from, to, vehicle, ...t }; (onTrip ?? setOwn)(next); };
+  const setFrom = (v: string) => update({ from: v }), setTo = (v: string) => update({ to: v }), setVehicle = (v: Vehicle) => update({ vehicle: v });
   const [booked, setBooked] = useState(false);
   const id = useId();
   const e = estimate(from, to, vehicle);
@@ -28,7 +33,7 @@ export function BookingCard() {
             {PLACES.map((p) => <option key={p.name}>{p.name}</option>)}
           </select>
         </div>
-        <button type="button" onClick={() => { setFrom(to); setTo(from); setBooked(false); }} aria-label="Swap pickup and drop"
+        <button type="button" onClick={() => { update({ from: to, to: from }); setBooked(false); }} aria-label="Swap pickup and drop"
           className="mx-auto -my-2 grid min-h-target min-w-target place-items-center rounded-full border border-control bg-surface text-text-muted hover:text-primary">
           <ArrowUpDown aria-hidden="true" size={20} />
         </button>

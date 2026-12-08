@@ -1,7 +1,7 @@
-import { CheckCircle2, Clock } from "lucide-react";
+import { useState } from "react";
 import { BRAND } from "../../brand";
 import { headline } from "../../data/kpis";
-import { BookingCard } from "../BookingCard";
+import { BookingCard, START_TRIP, type Trip } from "../BookingCard";
 import { Container } from "../ui/Layout";
 import { CityMap } from "./CityMap";
 
@@ -9,6 +9,7 @@ import { CityMap } from "./CityMap";
 // proof beside it on computers, below on phones; then the headline numbers from the same data as the dashboard.
 export function Hero() {
   const stats = headline();
+  const [trip, setTrip] = useState<Trip>(START_TRIP);          // one trip, shared by the booking card and the 3D map
   return (
     <section id="top" aria-labelledby="hero-title" className="bg-page">
       <Container className="grid gap-8 py-12 lg:grid-cols-2 lg:gap-12 lg:py-16">
@@ -21,17 +22,10 @@ export function Hero() {
               move stock, furniture and parcels across town — with live tracking and an OTP at every pickup and drop.
             </p>
           </div>
-          <BookingCard />
+          <BookingCard trip={trip} onTrip={setTrip} />
         </div>
         <div className="flex flex-col gap-6">
-          <CityMap className="h-visual-md lg:h-full">
-            <div aria-hidden="true" className="pointer-events-none absolute left-3 top-3 flex flex-col gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1 text-label font-semibold text-text shadow-card">
-                <CheckCircle2 size={16} className="text-onTrack" />Driver assigned in 34 s</span>
-              <span className="inline-flex items-center gap-2 self-start rounded-full bg-surface px-3 py-1 text-label font-semibold text-text shadow-card">
-                <Clock size={16} className="text-primary" />Arriving in 6 min</span>
-            </div>
-          </CityMap>
+          <CityMap trip={trip} className="h-visual-md lg:h-full" />
         </div>
       </Container>
       <div className="border-y border-line bg-surface">
