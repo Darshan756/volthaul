@@ -29,7 +29,7 @@ export function Footer() {
           <Logo />
           <p className="max-w-prose text-body text-text-muted">{BRAND.tagline}</p>
           <ul className="flex flex-wrap gap-2" aria-label="Our promises">
-            {[[IndianRupee, "Fixed price"], [Leaf, "Electric first"], [Gauge, "Open numbers"]].map(([Icon, word]) => {
+            {[[IndianRupee, "Fixed price"], [Leaf, "Electric fleet"], [Gauge, "Open numbers"]].map(([Icon, word]) => {
               const I = Icon as typeof Leaf;
               return <li key={word as string} className="inline-flex items-center gap-1 rounded-full bg-page px-3 py-1 text-label font-semibold text-text"><I aria-hidden="true" size={16} className="text-primary" />{word as string}</li>;
             })}

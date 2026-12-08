@@ -5,7 +5,7 @@ import { Container } from "../ui/Layout";
 // What makes the service different (rule 10: three points, each with a proof to check).
 const PROMISES = [
   { Icon: IndianRupee, title: "Fixed price before you book", body: "Base fare + distance, shown before you confirm. No surge at peak hours, and waiting charges are listed upfront.", link: ["See a price", "#book"] },
-  { Icon: Leaf, title: "Electric first", body: "Every two- and three-wheeler is electric, and so are almost half the mini trucks — quieter streets and less CO₂ for every trip.", link: ["Distance on electric", "#numbers"] },
+  { Icon: Leaf, title: "Electric, so it costs less", body: "Electric vehicles cost far less per km than petrol or diesel. That saving is what keeps your price fixed — with quieter streets and less CO₂ as a bonus.", link: ["Distance on electric", "#numbers"] },
   { Icon: Gauge, title: "Our numbers, in the open", body: "On-time rate, delivery time and how busy our fleet is — the same numbers our operations team watches, updated for you.", link: ["Open the dashboard", "#numbers"] },
 ] as const;
 

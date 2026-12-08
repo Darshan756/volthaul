@@ -1,4 +1,4 @@
-import { BarChart3, CalendarClock, Code2, FileText } from "lucide-react";
+import { BarChart3, CalendarClock, Code2, FileText, Leaf } from "lucide-react";
 import { Section } from "../ui/Layout";
 import { QuoteForm } from "../QuoteForm";
 
@@ -8,6 +8,7 @@ const PERKS = [
   { Icon: CalendarClock, text: "Scheduled and recurring pickups, with lower morning rates" },
   { Icon: BarChart3, text: "Your own dashboard with the numbers on this page" },
   { Icon: Code2, text: "Book from your own systems with our API" },
+  { Icon: Leaf, text: "A monthly CO₂ report for your sustainability (ESG) goals" },
 ] as const;
 
 export function ForBusiness() {
