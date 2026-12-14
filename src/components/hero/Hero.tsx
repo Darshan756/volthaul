@@ -47,13 +47,13 @@ export function Hero() {
           <h2 className="sr-only">Last 30 days at a glance</h2>
           <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
             {stats.map((h) => (
-              <div key={h.label} className="flex flex-col-reverse">
+              <div key={h.label} className="flex flex-col-reverse items-center text-center">
                 <dt className="text-label text-text-muted">{h.label}</dt>
                 <dd className="font-mono text-h2 tabular">{h.value}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-label text-text-muted">Last 30 days · all cities · sample data</p>
+          <p className="mt-3 text-center text-label text-text-muted">Last 30 days · all cities · sample data</p>
         </Container>
       </div>
     </section>
