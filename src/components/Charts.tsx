@@ -22,7 +22,7 @@ function ChartCard({ title, summary, table, children }: { title: string; summary
         <div className="max-h-visual-sm overflow-auto rounded-sm border border-line">
           <table className="w-full text-label">
             <thead className="sticky top-0 bg-page"><tr>{table.head.map((h) => <th key={h} scope="col" className="px-3 py-2 text-left font-semibold">{h}</th>)}</tr></thead>
-            <tbody>{table.rows.map((r, i) => <tr key={i} className="border-t border-line">{r.map((c, j) => <td key={j} className="px-3 py-2 font-mono tabular">{c}</td>)}</tr>)}</tbody>
+            <tbody>{table.rows.map((r, i) => <tr key={i} className="border-t border-line">{r.map((c, j) => <td key={j} className="px-3 py-2 tabular">{c}</td>)}</tr>)}</tbody>
           </table>
         </div>
       ) : <div aria-hidden="true" className="h-visual-sm">{children}</div>}
@@ -71,7 +71,7 @@ export function CancelReasonsChart({ f }: { f: Filter }) {
       <ul className="flex h-full flex-col justify-center gap-3">
         {d.map((x) => (
           <li key={x.reason} className="flex flex-col gap-1">
-            <span className="flex justify-between gap-2 text-label"><span>{x.reason}</span><span className="font-mono tabular">{x.pct}%</span></span>
+            <span className="flex justify-between gap-2 text-label"><span>{x.reason}</span><span className="tabular">{x.pct}%</span></span>
             <span className="h-3 w-full rounded-full bg-page"><span className="block h-3 rounded-full bg-accent" style={{ width: `${(x.pct / top) * 100}%` }} /></span>
           </li>
         ))}

@@ -67,11 +67,11 @@ export function BookingCard({ trip, onTrip }: { trip?: Trip; onTrip?: (t: Trip) 
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <p className="text-label text-text-muted">Fixed fare · no surge</p>
-              <p className="font-mono text-kpi tabular">₹{e.fare}</p>
+              <p className="text-kpi tabular">₹{e.fare}</p>
             </div>
             <ul className="text-label text-text-muted">
-              <li><span className="font-mono tabular text-text">{e.roadKm} km</span> · about <span className="font-mono tabular text-text">{e.driveMin} min</span> drive</li>
-              <li>Driver arrives in about <span className="font-mono tabular text-text">{e.arriveMin} min</span></li>
+              <li><span className="tabular text-text">{e.roadKm} km</span> · about <span className="tabular text-text">{e.driveMin} min</span> drive</li>
+              <li>Driver arrives in about <span className="tabular text-text">{e.arriveMin} min</span></li>
               {e.ev && <li className="inline-flex items-center gap-1 font-semibold text-onTrack"><Leaf aria-hidden="true" size={16} />Electric vehicle</li>}
             </ul>
           </div>

@@ -20,7 +20,7 @@ export function KpiTile({ label, value, unit, change, changeUnit = "%", upIsGood
           className="-m-3 grid grid-cols-1 min-h-target min-w-target place-items-center rounded-full text-text-muted hover:text-primary"
           aria-label={`How ${label.toLowerCase()} is worked out`}><Info aria-hidden="true" size={20} strokeWidth={2} /></button>
       </div>
-      <p className="font-mono text-kpi tabular">{value}{unit && <span className="ml-1 font-sans text-h3 text-text-muted">{unit}</span>}</p>
+      <p className="text-kpi tabular">{value}{unit && <span className="ml-1 font-sans text-h3 text-text-muted">{unit}</span>}</p>
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge status={status} />
         <span className={`inline-flex items-center gap-1 text-label font-semibold ${good === null ? "text-text-muted" : good ? "text-onTrack" : "text-offTrack"}`}>

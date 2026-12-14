@@ -49,7 +49,7 @@ export function Hero() {
             {stats.map((h) => (
               <div key={h.label} className="flex flex-col-reverse items-center text-center">
                 <dt className="text-label text-text-muted">{h.label}</dt>
-                <dd className="font-mono text-h2 tabular">{h.value}</dd>
+                <dd className="font-sans text-h2 tabular">{h.value}</dd>
               </div>
             ))}
           </dl>

@@ -43,13 +43,13 @@ export function CityMap({ trip, className = "" }: { trip: Trip; className?: stri
           <CityScene trip={{ ...trip, driveMin: e.driveMin }} still={still} active={active} labels={{ pickup, drop, eta }} />
           {pin(pickup, "A", "Pickup", "bg-primary")}
           {pin(drop, "B", "Drop", "bg-accent-text")}
-          <div ref={eta} className="pointer-events-none absolute left-0 top-0 whitespace-nowrap rounded-full bg-text px-2 py-px font-mono text-label text-white shadow-card" />
+          <div ref={eta} className="pointer-events-none absolute left-0 top-0 whitespace-nowrap rounded-full bg-text px-2 py-px tabular text-label text-white shadow-card" />
         </Suspense>
       ) : <CityFallback from={trip.from} to={trip.to} />}
       {e && <p className="pointer-events-none absolute bottom-3 left-3 inline-flex flex-wrap items-center gap-x-3 rounded-full bg-surface px-4 py-1 text-label text-text shadow-card">
         <span className="h-2 w-2 rounded-full bg-onTrack" /><span className="font-semibold">{VEHICLE_INFO[trip.vehicle].name}</span>
-        <span className="font-mono tabular">{e.roadKm} km</span><span className="font-mono tabular">~{e.driveMin} min</span>
-        <span className="font-mono tabular">₹{e.fare}</span></p>}
+        <span className="tabular">{e.roadKm} km</span><span className="tabular">~{e.driveMin} min</span>
+        <span className="tabular">₹{e.fare}</span></p>}
     </div>
   );
 }

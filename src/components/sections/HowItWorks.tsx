@@ -33,20 +33,20 @@ function Screen({ step }: { step: number }) {
   const row = "flex items-center justify-between gap-2 text-label";
   const screens = [
     <div className="flex flex-col items-center gap-3 py-6 text-center"><Radar aria-hidden="true" size={40} className="text-primary" />
-      <p className="text-h3">Finding a driver near Peenya…</p><p className="text-label text-text-muted">Three-wheeler · fixed fare <span className="font-mono">₹524</span></p></div>,
+      <p className="text-h3">Finding a driver near Peenya…</p><p className="text-label text-text-muted">Three-wheeler · fixed fare <span className="tabular">₹524</span></p></div>,
     <div className="flex flex-col gap-3"><p className="text-label font-semibold text-onTrack">Driver assigned in 34 s</p>
       <div className="flex items-center gap-3 rounded-sm border border-line p-3"><span className="grid grid-cols-1 h-11 w-11 place-items-center rounded-full bg-primary-soft font-semibold text-primary">RK</span>
         <div><p className="font-semibold">Ravi K. <span className="inline-flex items-center gap-1 text-label text-text-muted"><Star aria-hidden="true" size={14} />4.8</span></p>
           <p className="font-mono text-label text-text-muted">KA 01 EV 2041</p></div></div>
-      <p className={row}><span className="text-text-muted">Arriving in</span><span className="font-mono font-semibold">6 min</span></p></div>,
+      <p className={row}><span className="text-text-muted">Arriving in</span><span className="font-semibold tabular">6 min</span></p></div>,
     <div className="flex flex-col items-center gap-3 py-4 text-center"><p className="text-label text-text-muted">Share this code with Ravi at pickup</p>
       <p className="font-mono text-kpi tracking-widest">4 8 2 1</p><p className="text-label text-text-muted">He can't start the trip without it.</p></div>,
-    <div className="flex flex-col gap-2"><p className={row}><span className="font-semibold">On the way to Koramangala</span><span className="font-mono font-semibold text-primary">18 min</span></p>
+    <div className="flex flex-col gap-2"><p className={row}><span className="font-semibold">On the way to Koramangala</span><span className="font-semibold tabular text-primary">18 min</span></p>
       <p className="text-label text-text-muted">The receiver has the live link too.</p></div>,
     <div className="flex flex-col gap-2"><p className="flex items-center gap-2 font-semibold text-onTrack"><CheckCircle2 aria-hidden="true" size={20} />Delivered at 6:42 pm</p>
       <p className={row}><span className="text-text-muted">Drop OTP</span><span>Verified</span></p>
       <p className={row}><span className="text-text-muted">Photo proof</span><span className="inline-flex items-center gap-1"><Camera aria-hidden="true" size={14} />Saved</span></p>
-      <p className={row}><span className="text-text-muted">Paid by UPI</span><span className="font-mono">₹524</span></p></div>,
+      <p className={row}><span className="text-text-muted">Paid by UPI</span><span className="tabular">₹524</span></p></div>,
   ];
   return screens[step];
 }

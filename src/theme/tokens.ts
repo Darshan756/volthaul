@@ -41,7 +41,7 @@ export const fontSize = {
 
 export const fontFamily = {
   sans: ["IBM Plex Sans", "system-ui", "sans-serif"],
-  mono: ["IBM Plex Mono", "ui-monospace", "monospace"],             // KPI figures, times, IDs — like a dispatch screen
+  mono: ["IBM Plex Mono", "ui-monospace", "monospace"],             // codes and IDs only (plates, trip codes, step labels, formulas); every amount is Plex Sans with tabular figures (14 Dec)
 } as const;
 
 // 8 px base with 4 px half-steps (4 only for fine gaps inside components)
