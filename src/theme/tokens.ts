@@ -26,6 +26,9 @@ export const colors = {
 // visitor must read under 14 px (caption 13 is for chart axes only). Headings 1.2 line height, reading text 1.5.
 export const fontSize = {
   display: ["clamp(2.5rem, 1.9rem + 2.4vw, 3.75rem)", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "600" }],
+  // phones only (under 600): the hero headline sized to the screen, so its longest phrase ("Move anything", 6.48 em wide)
+  // fills about 95% of the text width (100vw − 2 × 16 px padding): 42 px at 320, 52 at 390, 57 at 430; 40–60 px bounds
+  "display-fit": ["clamp(2.5rem, (100vw - 2rem) * 0.146, 3.75rem)", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "600" }],
   h1: ["clamp(2rem, 1.7rem + 1.2vw, 2.75rem)", { lineHeight: "1.15", letterSpacing: "-0.015em", fontWeight: "600" }],
   h2: ["clamp(1.625rem, 1.45rem + 0.7vw, 2.125rem)", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600" }],
   h3: ["clamp(1.25rem, 1.18rem + 0.3vw, 1.5rem)", { lineHeight: "1.3", fontWeight: "600" }],

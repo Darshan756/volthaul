@@ -17,7 +17,13 @@ export function Hero() {
       <Container className="grid grid-cols-1 gap-8 py-12 lg:grid-cols-2 lg:gap-x-12 lg:py-16">
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <p className="text-label font-semibold uppercase tracking-wider text-accent-text">On-demand goods transport · Bengaluru · Mumbai · Delhi NCR</p>
-            <h1 id="hero-title" className="mt-4 text-display">{BRAND.headline[0]} <span className="block text-primary">{BRAND.headline[1]}</span></h1>
+            <h1 id="hero-title" className="mt-4 text-display-fit md:text-display [text-wrap:balance]">
+              {BRAND.headline.map((sentence, i) => (
+                <span key={i} className={i ? "block text-primary" : "block"}>
+                  {sentence.map((phrase, j) => <span key={j}>{j > 0 && " "}<span className="whitespace-nowrap">{phrase}</span></span>)}
+                </span>
+              ))}
+            </h1>
             <p className="mt-6 max-w-prose text-lead text-text-muted">
               Two-wheelers to mini trucks, booked in a minute. A driver arrives in minutes and you track every metre. Our electric
               fleet costs less to run — so your price stays fixed.
